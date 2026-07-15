@@ -28,5 +28,10 @@ export function ThemeProvider({ children }) {
 }
 
 export function useTheme() {
-  return useContext(ThemeContext);
+  const context = useContext(ThemeContext);
+  if (!context) {
+    console.warn('[ThemeContext] useTheme fue llamado fuera del ThemeProvider. Usando fallback.');
+    return { theme: 'dark', toggleTheme: () => {} };
+  }
+  return context;
 }

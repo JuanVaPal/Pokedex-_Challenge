@@ -66,7 +66,7 @@ function PokemonFullScreenSheet({ pokemon, onNavigateToPokemon }) {
   const basicDataItems = [
     { label: 'Altura', value: height ? `${height} m` : '—', icon: Ruler },
     { label: 'Peso', value: weight ? `${weight} kg` : '—', icon: Weight },
-    { label: 'Exp.', value: exp ?? '—', icon: Zap }
+    { label: 'EXP. BASE', value: exp ?? '—', icon: Zap }
   ];
 
   function handleTabChange(tabId) {
@@ -96,7 +96,7 @@ function PokemonFullScreenSheet({ pokemon, onNavigateToPokemon }) {
         className="w-full md:w-[35%] flex flex-col items-center justify-center p-10 relative overflow-hidden transition-colors duration-500"
         style={{ backgroundColor: mainTypeColor }}
       >
-        <span className={`absolute top-10 left-4 text-white/20 font-black tracking-tighter select-none z-0 ${dexNumber.length >= 5 ? 'text-6xl md:text-[80px]' : 'text-8xl md:text-[140px]'}`}>
+        <span className={`absolute top-10 left-4 text-white/20 font-black tracking-tighter select-none z-0 text-shadow-custom ${dexNumber.length >= 5 ? 'text-6xl md:text-[80px]' : 'text-8xl md:text-[140px]'}`}>
           #{dexNumber}
         </span>
 
@@ -114,7 +114,7 @@ function PokemonFullScreenSheet({ pokemon, onNavigateToPokemon }) {
             )}
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-extrabold text-white uppercase tracking-widest text-center mb-6 drop-shadow-md">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-white uppercase tracking-widest text-center mb-6 text-shadow-custom">
             {name}
           </h1>
 

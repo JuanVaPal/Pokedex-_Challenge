@@ -26,6 +26,7 @@ import styles from '../../styles/components/layout/TopBarSecondLevel.module.css'
 function TopBarSecondLevel({ 
   breadcrumb = null, 
   title = null, 
+  level = null,
   searchSlot = null, 
   registerNavigator = null 
 }) {
@@ -36,8 +37,15 @@ function TopBarSecondLevel({
         {breadcrumb && breadcrumb.length > 0 && (
           <Breadcrumb items={breadcrumb} />
         )}
-        {title && (
-          <h2 className={styles.title}>{title}</h2>
+        {(title || level) && (
+          <div className="flex items-end gap-3 mt-1">
+            {title && <h2 className={`${styles.title} text-shadow-custom`} style={{ margin: 0, padding: 0 }}>{title}</h2>}
+            {level && (
+              <span className="text-xs md:text-sm font-black uppercase tracking-widest mb-1 text-shadow-custom text-green-700 dark:text-green-400">
+                {level}
+              </span>
+            )}
+          </div>
         )}
       </div>
 

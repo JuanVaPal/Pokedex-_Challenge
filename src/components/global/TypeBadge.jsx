@@ -31,17 +31,40 @@ import styles from '../../styles/components/global/TypeBadge.module.css';
 /**
  * Etiqueta moderna estilo "pill" con borde y fondo translúcido.
  */
-function TypeBadge({ typeName, small, overrideLabel, inverted }) {
+function TypeBadge({ typeName, small, overrideLabel, inverted, iconOnly, solid }) {
   if (!typeName) return null;
  
   const config = TYPE_CONFIG[typeName] || { color: '#999', icon: HelpCircle, label: typeName };
   const Icon = config.icon;
   const displayLabel = overrideLabel || config.label;
  
+  if (iconOnly) {
+    return (
+      <div 
+        className="flex items-center justify-center rounded-full shadow-sm"
+        style={{ 
+          backgroundColor: config.color, 
+          color: '#fff',
+          width: small ? '28px' : '40px',
+          height: small ? '28px' : '40px',
+          border: '2px solid rgba(255,255,255,0.2)',
+          flexShrink: 0
+        }}
+        title={displayLabel}
+      >
+        <Icon size={small ? 16 : 22} strokeWidth={2.5} />
+      </div>
+    );
+  }
+ 
   return (
     <div 
       className={`${styles.badge} ${small ? styles.badgeSmall : ''}`}
-      style={inverted ? {
+      style={solid ? {
+        backgroundColor: config.color,
+        color: '#ffffff',
+        borderColor: 'rgba(255,255,255,0.2)'
+      } : inverted ? {
         borderColor: 'rgba(255,255,255,0.3)',
         color: '#ffffff',
         backgroundColor: 'rgba(255,255,255,0.2)'

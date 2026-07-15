@@ -34,7 +34,7 @@ function CombatTabFull({ pokemon, isModal = false }) {
       
       <SectionTitle isFirst>Habilidades en Combate</SectionTitle>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-20">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16">
         {pokemon.abilities?.map((a) => (
           <div key={a.ability.name} className="flex items-center gap-4 bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl border border-gray-100 dark:border-gray-700 hover:border-gray-200 dark:hover:border-gray-600 transition-colors shadow-sm">
             {}

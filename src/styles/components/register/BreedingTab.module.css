@@ -1,0 +1,9 @@
+/* ── Ajuste del espacio entre RadialChart y Morfología ── */
+:global(.animate-fadeIn) > div:global(.mb-12) {
+  margin-bottom: 2rem !important;
+}
+
+:global(.datosCrianzaSection) {
+  margin-top: 3.5rem !important;
+  display: block;
+}

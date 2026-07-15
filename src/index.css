@@ -90,3 +90,9 @@ body {
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
+
+@layer utilities {
+  .text-shadow-custom {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5) !important;
+  }
+}

@@ -21,15 +21,51 @@ export function setCache(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(entry));
   } catch (error) {
-    if (error.name === 'QuotaExceededError') {
-      console.warn(
-        '[cacheManager] QuotaExceededError: localStorage lleno. ' +
-          'La entrada no se almacenó en caché.',
-        key
-      );
+    if (error.name === 'QuotaExceededError' || (error.message && error.message.includes('quota'))) {
+      console.warn('[cacheManager] QuotaExceededError: localStorage lleno. Intentando limpiar entradas antiguas...');
+      clearOldestCacheEntries();
+      
+      try {
+        localStorage.setItem(key, JSON.stringify(entry));
+      } catch (e) {
+        console.warn('[cacheManager] Aún no hay espacio en localStorage después de limpiar:', key);
+      }
     } else {
       console.error('[cacheManager] Error inesperado en setCache:', error);
     }
+  }
+}
+
+function clearOldestCacheEntries() {
+  try {
+    const entries = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      // No borrar el tema
+      if (k === 'pokedex-theme') continue;
+      
+      const raw = localStorage.getItem(k);
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.timestamp === 'number') {
+          entries.push({ key: k, timestamp: parsed.timestamp });
+        }
+      } catch (e) {
+        // Ignorar JSON inválido pero podría eliminarse
+        entries.push({ key: k, timestamp: 0 }); // timestamp 0 para que se borre primero
+      }
+    }
+    
+    // Ordenar por más antiguo (timestamp menor)
+    entries.sort((a, b) => a.timestamp - b.timestamp);
+    
+    // Eliminar la mitad más antigua
+    const half = Math.max(1, Math.floor(entries.length / 2));
+    for (let i = 0; i < half; i++) {
+      localStorage.removeItem(entries[i].key);
+    }
+  } catch (err) {
+    console.error('[cacheManager] Error al limpiar caché antigua:', err);
   }
 }
 

@@ -14,24 +14,28 @@
 }
 
 .topbarLeft {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.8rem;
+  z-index: 10;
 }
 
 .topbarLogoImage {
   height: 28px;
   width: auto;
   object-fit: contain;
-  filter: brightness(0) invert(1);
   opacity: 0.9;
   user-select: none;
 }
 
 .topbarTitle {
-  font-size: 1.15rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-family: 'Righteous', cursive;
+  font-size: 1.6rem;
+  font-weight: normal;
+  letter-spacing: 0.02em;
   background: linear-gradient(135deg, #e63946 0%, #ff8fa3 60%, #ffffff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

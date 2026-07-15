@@ -6,6 +6,7 @@ import SearchBarWithFilters from '../components/global/SearchBarWithFilters';
 import Footer from '../components/layout/Footer';
 import PokemonFullScreenSheet from '../components/modals/PokemonFullScreenSheet';
 import usePokemonTypes from '../features/catalog/usePokemonTypes';
+import usePokemonRegister from '../features/register/usePokemonRegister';
 import styles from '../styles/screens/PokemonRegister.module.css';
 
 /**
@@ -26,6 +27,12 @@ function PokemonRegister({ pokemon, pokemonList = [], currentIndex = 0 }) {
     ? pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)
     : '???';
   const dexNumber = pokemon?.id ? String(pokemon.id).padStart(3, '0') : '???';
+
+  const { evolutionSteps } = usePokemonRegister(pokemon);
+  
+  const step = evolutionSteps?.find(s => s.name.toLowerCase() === pokemon?.name?.toLowerCase());
+  const minLvl = step?.evolutionDetails?.[0]?.min_level;
+  const levelStr = pokemon ? (minLvl ? `Nivel ${minLvl}` : 'Nivel 1') : null;
 
   const hasPrev  = currentIndex > 0;
   const hasNext  = currentIndex < pokemonList.length - 1;
@@ -94,8 +101,9 @@ function PokemonRegister({ pokemon, pokemonList = [], currentIndex = 0 }) {
           { label: name },
         ]}
         title={name}
+        level={levelStr}
         searchSlot={
-          <div className="w-full max-w-md mx-auto hidden md:block">
+          <div style={{ position: 'relative', flex: 1, display: 'flex' }} className="hidden md:flex">
             <SearchBarWithFilters
               searchValue={searchQuery}
               onSearchChange={setSearchQuery}
@@ -104,7 +112,7 @@ function PokemonRegister({ pokemon, pokemonList = [], currentIndex = 0 }) {
               onToggleFilter={handleToggleFilter}
               onRemoveFilter={handleRemoveFilter}
               filterCategories={categories}
-              placeholder="Buscar Pokémon... (Enter)"
+              placeholder="Buscar Pokémon..."
             />
           </div>
         }

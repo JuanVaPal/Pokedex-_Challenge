@@ -2,6 +2,7 @@ import TypeBadge, { TYPE_CONFIG } from './TypeBadge';
 import { Weight, Ruler, Sparkles } from 'lucide-react';
 import styles from '../../styles/components/global/PokemonCard.module.css';
 import pokeballImg from '../../assets/Logo_pokemon.png';
+import BasicDataBlock from './BasicDataBlock';
 
 /**
  * PokemonCard — tarjeta visual refactorizada con el diseño "E-commerce" de Flowbite.
@@ -54,7 +55,7 @@ function PokemonCard({ pokemon, onSelectModal, onSelectFull }) {
       <div className={`h-40 w-full relative flex items-center justify-center overflow-visible z-10 ${styles.imageContainer}`}>
         {}
         <span 
-          className="absolute left-[1.75rem] z-0 text-4xl font-black tracking-tighter select-none opacity-90"
+          className="absolute left-[1.75rem] z-0 text-4xl font-black tracking-tighter select-none opacity-90 text-shadow-custom"
           style={{ color: '#ffd700', top: '-1rem' }}
         >
           #{dexNumber}
@@ -84,7 +85,7 @@ function PokemonCard({ pokemon, onSelectModal, onSelectFull }) {
 
       {}
       <div className="pt-2 flex flex-col items-center text-center gap-2 mb-4 z-10">
-        <h3 className="text-2xl font-black leading-tight text-white tracking-tight">
+        <h3 className="text-2xl font-black leading-tight text-white tracking-tight text-shadow-custom">
           {name}
         </h3>
         <div className="flex gap-2 flex-wrap justify-center">
@@ -95,30 +96,14 @@ function PokemonCard({ pokemon, onSelectModal, onSelectFull }) {
       </div>
 
       {}
-      <div className={`${styles.infoGrid} z-10`}>
-        <div className={styles.infoBox}>
-          <div className="flex items-center gap-1 mb-1 justify-center text-slate-800">
-            <Weight size={11} />
-            <span className={styles.infoLabel}>Peso</span>
-          </div>
-          <span className={styles.infoValue}>{weight} kg</span>
-        </div>
-
-        <div className={styles.infoBox}>
-          <div className="flex items-center gap-1 mb-1 justify-center text-slate-800">
-            <Ruler size={11} />
-            <span className={styles.infoLabel}>Altura</span>
-          </div>
-          <span className={styles.infoValue}>{height} m</span>
-        </div>
-
-        <div className={styles.infoBox}>
-          <div className="flex items-center gap-1 mb-1 justify-center text-slate-800">
-            <Sparkles size={11} />
-            <span className={styles.infoLabel}>Exp. Base</span>
-          </div>
-          <span className={styles.infoValue}>{exp}</span>
-        </div>
+      <div className={styles.dataBlockWrapper}>
+        <BasicDataBlock 
+          items={[
+            { label: 'Peso', value: `${weight} kg`, icon: Weight },
+            { label: 'Altura', value: `${height} m`, icon: Ruler },
+            { label: 'EXP. BASE', value: exp, icon: Sparkles }
+          ]}
+        />
       </div>
 
       {}
@@ -129,7 +114,7 @@ function PokemonCard({ pokemon, onSelectModal, onSelectFull }) {
             onSelectModal?.(pokemon);
           }}
           type="button"
-          className={styles.btnSecondary}
+          className={`${styles.btnSecondary} text-shadow-custom`}
         >
           Detalles Grales
         </button>
@@ -140,7 +125,7 @@ function PokemonCard({ pokemon, onSelectModal, onSelectFull }) {
             onSelectFull?.(pokemon);
           }}
           type="button"
-          className={styles.btnPrimary}
+          className={`${styles.btnPrimary} text-shadow-custom`}
         >
           Ficha Técnica
         </button>

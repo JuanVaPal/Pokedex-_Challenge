@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { X } from 'lucide-react';
 import InfoTab from '../register/InfoTab';
 import EvolutionTab from '../register/EvolutionTab';
-import LoreTab from '../register/LoreTab';
+import LoreTabFull from '../register/LoreTabFull';
 import CombatTab from '../register/CombatTab';
 import BreedingTab from '../register/BreedingTab';
 import VariationsTab from '../register/VariationsTab';
@@ -214,10 +214,10 @@ function PokemonSheet({ pokemon, onClose }) {
                 />
               </div>
               <div hidden={activeTab !== 'lore'}>
-                <LoreTab species={species} />
+                <LoreTabFull species={species} />
               </div>
               <div hidden={activeTab !== 'breeding'}>
-                <BreedingTab species={species} />
+                <BreedingTab species={species} pokemon={displayPokemon} />
               </div>
             </div>
           )}

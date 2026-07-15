@@ -128,3 +128,13 @@
 :global(.animate-fadeIn) > :global(.bg-gradient-to-br) {
   margin-bottom: 4.5rem !important;
 }
+
+/* ── Ajuste del título Entorno Ideal ── */
+:global(.animate-fadeIn) > section:nth-of-type(1) > div:last-child > h4 {
+  margin-bottom: 0.5rem !important;
+}
+
+/* ── Ajuste del separador de Entorno Ideal ── */
+:global(.animate-fadeIn) > section:nth-of-type(1) > div:last-child > hr {
+  margin-bottom: 2rem !important;
+}

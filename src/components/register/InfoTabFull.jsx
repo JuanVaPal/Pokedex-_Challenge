@@ -4,7 +4,7 @@ import StatsRadarChart from '../global/StatsRadarChart';
 import styles from '../../styles/components/register/InfoTabFull.module.css';
 
 const SectionTitle = ({ children, isFirst }) => (
-  <div className={`${isFirst ? '' : styles.sectionTitleSpacing} mb-14 border-b-2 border-gray-100 dark:border-gray-800 pb-4`}>
+  <div className={`${isFirst ? '' : 'mt-8'} mb-8 border-b-2 border-gray-100 dark:border-gray-800 pb-4`}>
     <h3 className="text-gray-800 dark:text-gray-200 font-extrabold text-[15px] tracking-widest uppercase mb-3">
       {children}
     </h3>
@@ -12,7 +12,7 @@ const SectionTitle = ({ children, isFirst }) => (
 );
 
 const FieldSection = ({ title, children, className = '' }) => (
-  <div className={`flex flex-col mb-10 ${className}`}>
+  <div className={`flex flex-col mb-6 ${className}`}>
     <h4 className="text-[11px] font-extrabold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-4">
       {title}
     </h4>
@@ -91,26 +91,36 @@ function InfoTabFull({ pokemon, species }) {
           </FieldSection>
         </div>
 
-        {}
-        <FieldSection title="Entorno Ideal" className="w-full">
-          <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-800/50 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm flex items-center justify-between">
-            <div>
-              <p className="text-2xl font-black text-gray-800 dark:text-gray-200 uppercase tracking-widest">
+        <div className="flex flex-col mb-6 w-full">
+          <h4 className="text-[11px] font-extrabold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-4">
+            Entorno Ideal
+          </h4>
+          <hr className="border-t-2 border-gray-100 dark:border-gray-800 mb-4" />
+          <div className="relative p-8 rounded-xl overflow-hidden flex flex-col items-center justify-center min-h-[140px] shadow-sm border border-gray-200 dark:border-gray-700">
+            <div 
+              className="absolute inset-0 z-0 bg-cover bg-center filter blur-[2px] opacity-80"
+              style={{ backgroundImage: `url('https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?auto=format&fit=crop&w=1000&q=80')` }}
+            />
+            <div className="absolute inset-0 bg-black/40 z-10" />
+            <div className="relative z-20 text-center">
+              <p className="text-3xl font-black text-white uppercase tracking-widest drop-shadow-lg">
                 {habitat}
               </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 uppercase font-semibold">Hábitat Natural</p>
+              <p className="text-xs text-gray-200 mt-2 uppercase font-bold tracking-wider drop-shadow-md">
+                Hábitat Natural
+              </p>
             </div>
           </div>
-        </FieldSection>
+        </div>
       </section>
 
       {}
       <section>
         <SectionTitle>Estadísticas</SectionTitle>
 
-        <div className="flex flex-col xl:flex-row items-center gap-12 mt-8 pb-4">
+        <div className="flex flex-col xl:flex-row items-center gap-12 mt-12 pb-4">
           {}
-          <div className="flex-1 w-full flex flex-col justify-center max-w-sm space-y-6">
+          <div className="flex-1 w-full flex flex-col justify-center max-w-sm space-y-7">
             <StatBar icon={Heart} label="Puntos de vida" value={statsData.hp} color="#ef4444" />
             <StatBar icon={Swords} label="Ataque" value={statsData.attack} color="#f97316" />
             <StatBar icon={Shield} label="Defensa" value={statsData.defense} color="#eab308" />

@@ -11,20 +11,21 @@ function BasicDataBlock({ items = [], className = '' }) {
   if (!items || items.length === 0) return null;
 
   return (
-    <div className={`flex flex-row justify-between items-center text-gray-900 bg-white/30 px-2 py-3 md:px-4 md:py-4 rounded-2xl backdrop-blur-md shadow-lg border border-white/40 w-full max-w-sm mx-auto ${className}`}>
+    <div className={`flex flex-row justify-between items-center w-full max-w-sm mx-auto ${className}`}>
       {items.map((item, index) => (
         <React.Fragment key={index}>
           <div className="flex flex-col items-center justify-center flex-1 w-full text-center px-1">
-            <div className="flex items-center gap-1.5 mb-1.5 text-gray-800">
-              {item.icon && <item.icon size={12} strokeWidth={2.5} />}
-              <span className="text-[9px] md:text-[10px] font-extrabold uppercase tracking-widest">{item.label}</span>
+            <div className="relative mb-1 flex items-center justify-center text-inherit text-shadow-custom">
+              <span className="relative inline-flex items-center justify-center">
+                {item.icon && <item.icon size={11} strokeWidth={2.5} className="absolute right-full mr-1.5 top-1/2 -translate-y-1/2" />}
+                <span className="text-[0.65rem] font-extrabold uppercase tracking-widest">{item.label}</span>
+              </span>
             </div>
-            <span className="text-sm md:text-lg font-black tracking-tight">{item.value}</span>
+            <span className="text-[1.15rem] font-black tracking-tight text-inherit text-shadow-custom">{item.value}</span>
           </div>
           
-          {}
           {index < items.length - 1 && (
-            <div className="w-px bg-gray-900/10 h-10 md:h-12 mx-1 shrink-0"></div>
+            <div className="w-px bg-gradient-to-b from-transparent via-slate-800/30 to-transparent h-10 md:h-12 mx-2 shrink-0"></div>
           )}
         </React.Fragment>
       ))}

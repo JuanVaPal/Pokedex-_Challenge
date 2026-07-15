@@ -10,8 +10,8 @@ const SectionTitle = ({ children, isFirst }) => (
 );
 
 const LANG_CONFIG = {
-  es: { icon: Heart,   color: '#ef4444', label: 'ES' },
-  en: { icon: Globe,   color: '#3b82f6', label: 'EN' },
+  es: { color: '#ef4444', label: 'ES' },
+  en: { color: '#3b82f6', label: 'EN' },
   fr: { icon: Compass, color: '#6366f1', label: 'FR' },
   de: { icon: Shield,  color: '#eab308', label: 'DE' },
   it: { icon: Sun,     color: '#22c55e', label: 'IT' },
@@ -140,10 +140,16 @@ function LoreTabFull({ species }) {
               <div className="absolute top-0 left-0 right-0 h-6 bg-gray-100/90 dark:bg-gray-800/90 border-b border-gray-200 dark:border-gray-700 flex items-center justify-center gap-1.5 transition-transform duration-300 transform -translate-y-full group-hover:translate-y-0 z-20">
                 {availableLangs.map(lang => {
                   const cfg = LANG_CONFIG[lang] || { icon: Languages, color: '#9ca3af', label: lang.toUpperCase() };
-                  const IconComponent = cfg.icon;
+                  
                   return (
-                    <span key={lang} title={cfg.label} className="flex items-center justify-center">
-                      <IconComponent size={10} style={{ color: cfg.color }} strokeWidth={3} />
+                    <span key={lang} title={cfg.label} className="flex items-center justify-center px-1">
+                      {cfg.icon ? (
+                        <cfg.icon size={14} style={{ color: cfg.color }} strokeWidth={3} />
+                      ) : (
+                        <span className="text-[10px] font-black tracking-widest leading-none" style={{ color: cfg.color }}>
+                          {cfg.label}
+                        </span>
+                      )}
                     </span>
                   );
                 })}

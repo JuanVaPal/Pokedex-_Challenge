@@ -33,7 +33,7 @@ function TopBar({ showLogo = false, title = false, actions = null }) {
         )}
       </div>
 
-      <div className="topbar__right" style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+      <div className="topbar__right" style={{ display: 'flex', gap: '1rem', alignItems: 'center', marginLeft: 'auto' }}>
         {actions && (
           <div className={styles.topbarActions}>
             {actions}
