@@ -1,0 +1,130 @@
+.sectionTitleSpacing {
+  margin-top: 2.5rem;
+}
+
+.statBarContainer {
+  margin-bottom: 1.5rem;
+}
+
+.statBarContainer:last-child {
+  margin-bottom: 0;
+}
+
+.statBarHeader {
+  margin-bottom: 0.5rem;
+}
+
+.typesEnvironmentSpacing {
+  margin-bottom: 3rem !important; /* +1rem extra separation */
+}
+
+/* ── Compilación de clases de espacio de Tailwind (para cuando el compilador JIT falla) ── */
+:global(.space-y-6)> :global(* + *) {
+  margin-top: 1.5rem !important;
+}
+
+:global(.mt-20) {
+  margin-top: 2rem !important;
+}
+
+:global(.pt-8) {
+  padding-top: 2rem !important;
+}
+
+:global(.mb-12) {
+  margin-bottom: 3rem !important;
+}
+
+:global(.border-t) {
+  border-top: 1px solid #e5e7eb !important;
+}
+
+:global(.dark) :global(.border-t) {
+  border-top-color: #374151 !important;
+}
+
+/* ── Separar la leyenda "La imagen principal cambia..." de las imágenes ── */
+:global(.animate-fadeIn) p:global(.mb-12) {
+  margin-bottom: 2.5rem !important;
+  display: block;
+}
+
+/* ── Separador por debajo del título de la sección de Estadísticas Base ── */
+:global(.animate-fadeIn) h4:global(.text-center) {
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem !important;
+  display: block;
+  width: 100%;
+}
+
+:global(.dark) :global(.animate-fadeIn) h4:global(.text-center) {
+  border-color: #374151;
+}
+
+/* ── Color rojo para las condiciones/niveles de evolución ── */
+:global(.animate-fadeIn) :global(.px-2)>span:last-child {
+  color: #dc2626 !important;
+  /* Rojo oscuro para buen contraste */
+  font-weight: 800 !important;
+}
+
+/* ── Asegurar margen inferior en todos los tabs (Evolución, Combate, etc.) ── */
+:global(.animate-fadeIn) {
+  padding-bottom: 1rem !important;
+}
+
+/* ── Compilación de clases de margen de Tailwind JIT para Combate/Evolución ── */
+:global(.mb-14) {
+  margin-bottom: 1rem !important;
+}
+
+:global(.mb-20) {
+  margin-bottom: 1rem !important;
+  /* Reducido para juntar Habilidades con Movimientos */
+}
+
+/* ── Mayor separación entre etiquetas h4 (Ruta de aprendizaje, etc.) y los bloques ── */
+:global(.animate-fadeIn) h4 {
+  margin-bottom: 1rem !important;
+}
+
+/* Re-declaración específica para h4 centrados (Estadísticas base) */
+:global(.animate-fadeIn) h4:global(.text-center) {
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 0.75rem;
+  margin-bottom: 2rem !important;
+  display: block;
+  width: 100%;
+}
+
+:global(.dark) :global(.animate-fadeIn) h4:global(.text-center) {
+  border-color: #374151;
+}
+
+/* ── Espaciado de 2rem debajo del nombre del Pokemon (h1) en el panel izquierdo ── */
+:global(.relative.z-10)>h1+ :global(div) {
+  margin-top: 2rem !important;
+}
+
+/* ── Historia: Separación entre subtítulo e inicio de cuadrícula ── */
+:global(.animate-fadeIn)>p:first-of-type {
+  margin-bottom: 1.5rem !important;
+}
+
+/* ── Historia: Separación entre la cuadrícula de botones y la descripción ── */
+:global(.animate-fadeIn) :global(.grid-cols-2) {
+  margin-bottom: 1.5rem !important;
+}
+
+/* ── Evolución: Quitar línea divisoria superior de Estadísticas Base y reducir espacio ── */
+:global(.animate-fadeIn) :global(.mt-20) {
+  margin-top: 3rem !important;
+  padding-top: 0 !important;
+  border-top: none !important;
+}
+
+/* ── Historia: Separar la descripción (pergamino) de la cuadrícula de botones de abajo ── */
+:global(.animate-fadeIn) > :global(.bg-gradient-to-br) {
+  margin-bottom: 4.5rem !important;
+}

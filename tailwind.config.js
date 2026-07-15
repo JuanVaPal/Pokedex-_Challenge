@@ -1,0 +1,38 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: ['class', '[data-theme="dark"]'],
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        'theme-bg': 'var(--color-bg)',
+        'theme-surface': 'var(--color-surface)',
+        'theme-surface-2': 'var(--color-surface-2)',
+        'theme-border': 'var(--color-border)',
+        'theme-accent': 'var(--color-accent)',
+        'theme-text': 'var(--color-text)',
+        'theme-text-muted': 'var(--color-text-muted)',
+        'theme-badge-bg': 'var(--color-badge-bg)',
+        primary: {
+          50: '#eff6ff',
+          100: '#dbeafe',
+          200: '#bfdbfe',
+          300: '#93c5fd',
+          400: '#60a5fa',
+          500: '#3b82f6',
+          600: '#2563eb',
+          700: '#1d4ed8',
+          800: '#1e40af',
+          900: '#1e3a8a',
+        }
+      },
+      fontFamily: {
+        main: 'var(--font-main)',
+      }
+    },
+  },
+  plugins: [],
+}

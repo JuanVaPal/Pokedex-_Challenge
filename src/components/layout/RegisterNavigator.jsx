@@ -1,3 +1,5 @@
+import styles from './RegisterNavigator.module.css';
+
 /**
  * RegisterNavigator — Controles para navegar entre registros.
  *
@@ -11,20 +13,20 @@
  */
 function RegisterNavigator({ label, onPrev, onNext, hasPrev, hasNext }) {
   return (
-    <div className="register-navigator" role="navigation" aria-label="Navegación entre registros">
+    <div className={styles.registerNavigator} role="navigation" aria-label="Navegación entre registros">
       <button
-        className="register-navigator__btn"
+        className={styles.btn}
         onClick={onPrev}
         disabled={!hasPrev}
         aria-label="Registro anterior"
       >
         ‹
       </button>
-      <span className="register-navigator__label">
+      <span className={styles.label}>
         {label}
       </span>
       <button
-        className="register-navigator__btn"
+        className={styles.btn}
         onClick={onNext}
         disabled={!hasNext}
         aria-label="Registro siguiente"

@@ -1,8 +1,12 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TopBar from '../components/layout/TopBar';
 import TopBarSecondLevel from '../components/layout/TopBarSecondLevel';
+import SearchBarWithFilters from '../components/layout/SearchBarWithFilters';
 import Footer from '../components/layout/Footer';
-import PokemonSheet from '../components/shared/PokemonSheet';
+import PokemonFullScreenSheet from '../components/shared/PokemonFullScreenSheet';
+import { FILTER_CATEGORIES } from '../utils/filterConfig';
+import styles from './PokemonRegister.module.css';
 
 /**
  * PokemonRegister — Pantalla de ficha técnica detallada de un Pokémon.
@@ -14,6 +18,8 @@ import PokemonSheet from '../components/shared/PokemonSheet';
  */
 function PokemonRegister({ pokemon, pokemonList = [], currentIndex = 0 }) {
   const navigate = useNavigate();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeFilters, setActiveFilters] = useState([]);
 
   const name = pokemon?.name
     ? pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)
@@ -36,8 +42,52 @@ function PokemonRegister({ pokemon, pokemonList = [], currentIndex = 0 }) {
     });
   }
 
+  function handleNavigateToPokemon(newPokemon) {
+    const newIndex = pokemonList.findIndex(p => p.id === newPokemon.id);
+    navigate(`/pokemon/${newPokemon.id}`, {
+      state: { 
+        pokemon: newPokemon, 
+        pokemonList, 
+        currentIndex: newIndex >= 0 ? newIndex : currentIndex 
+      },
+    });
+  }
+
+  function handleToggleFilter(filterObj) {
+    let newFilters;
+    setActiveFilters(prev => {
+      const exists = prev.some(f => f.id === filterObj.id);
+      if (exists) {
+        newFilters = prev.filter(f => f.id !== filterObj.id);
+      } else {
+        newFilters = [...prev, filterObj];
+      }
+      return newFilters;
+    });
+    // Navegar inmediatamente a Home con los filtros actualizados
+    // Usamos setTimeout para asegurar que el estado asíncrono se refleje, o simplemente lo pasamos directamente
+    setTimeout(() => {
+      navigate('/', { state: { searchQuery, activeFilters: newFilters } });
+    }, 0);
+  }
+
+  function handleRemoveFilter(id) {
+    let newFilters;
+    setActiveFilters(prev => {
+      newFilters = prev.filter(f => f.id !== id);
+      return newFilters;
+    });
+    setTimeout(() => {
+      navigate('/', { state: { searchQuery, activeFilters: newFilters } });
+    }, 0);
+  }
+
+  function executeSearch(query = searchQuery) {
+    navigate('/', { state: { searchQuery: query, activeFilters } });
+  }
+
   return (
-    <div className="register-screen">
+    <div className={styles.registerScreen}>
       {/* ── TopBar nivel 1 ──────────────────────────────────────────── */}
       <TopBar showLogo title="Pokédex" />
 
@@ -48,6 +98,20 @@ function PokemonRegister({ pokemon, pokemonList = [], currentIndex = 0 }) {
           { label: name },
         ]}
         title={name}
+        searchSlot={
+          <div className="w-full max-w-md mx-auto hidden md:block">
+            <SearchBarWithFilters
+              searchValue={searchQuery}
+              onSearchChange={setSearchQuery}
+              onSearchSubmit={executeSearch}
+              activeFilters={activeFilters}
+              onToggleFilter={handleToggleFilter}
+              onRemoveFilter={handleRemoveFilter}
+              filterCategories={FILTER_CATEGORIES}
+              placeholder="Buscar Pokémon... (Enter)"
+            />
+          </div>
+        }
         registerNavigator={{
           label: `#${dexNumber}`,
           onPrev: goToPrev,
@@ -58,9 +122,12 @@ function PokemonRegister({ pokemon, pokemonList = [], currentIndex = 0 }) {
       />
 
       {/* ── Contenido Principal (Ficha) ─────────────────────────────── */}
-      <div className="main-content">
-        <PokemonSheet pokemon={pokemon} />
-      </div>
+      <main className={styles.sheetContainer}>
+        <PokemonFullScreenSheet 
+          pokemon={pokemon} 
+          onNavigateToPokemon={handleNavigateToPokemon}
+        />
+      </main>
 
       {/* ── Footer ──────────────────────────────────────────────────── */}
       <Footer showApiCredit />

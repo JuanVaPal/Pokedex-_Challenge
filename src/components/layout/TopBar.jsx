@@ -2,6 +2,9 @@ import { useRef, useState } from 'react';
 import { User, Moon, Sun } from 'lucide-react';
 import useClickOutside from '../../hooks/useClickOutside';
 import { useTheme } from '../../context/ThemeContext';
+import logoImg from '../../assets/Logo_pokemon.png';
+
+import styles from './TopBar.module.css';
 
 /**
  * TopBar — Nivel 1 del sistema de navegación estandarizado.
@@ -11,28 +14,29 @@ import { useTheme } from '../../context/ThemeContext';
  */
 function TopBar({ showLogo = false, title = false, actions = null }) {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
-  const profileRef = useRef(null);
   const { theme, toggleTheme } = useTheme();
 
   // Cerrar el menú si se hace click afuera
-  useClickOutside(profileRef, () => setIsProfileOpen(false));
+  const profileRef = useClickOutside(() => setIsProfileOpen(false));
 
   return (
-    <div className="topbar">
-      <div className="topbar__left">
+    <div className={styles.topbar}>
+      <div className={styles.topbarLeft}>
         {showLogo && (
-          <span className="topbar__logo" aria-hidden="true">
-            ◓
-          </span>
+          <img 
+            src={logoImg} 
+            alt="Logo Pokemon" 
+            className={styles.topbarLogoImage} 
+          />
         )}
         {title && (
-          <h1 className="topbar__title">{title}</h1>
+          <h1 className={styles.topbarTitle}>{title}</h1>
         )}
       </div>
 
       <div className="topbar__right" style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
         {actions && (
-          <div className="topbar__actions">
+          <div className={styles.topbarActions}>
             {actions}
           </div>
         )}

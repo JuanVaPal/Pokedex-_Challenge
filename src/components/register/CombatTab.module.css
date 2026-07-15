@@ -1,0 +1,87 @@
+.combatTab {
+  padding-top: 0.5rem;
+}
+
+.sectionTitle {
+  font-size: 1.1rem;
+  color: var(--color-text);
+  margin: 1.5rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.abilitiesGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.abilityCard {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+}
+
+.abilityCardHidden {
+  opacity: 0.8;
+}
+
+.abilityCardName {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.abilityCardBadge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(230, 57, 70, 0.15);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+}
+
+.movesTableContainer {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+}
+
+.movesTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.movesTable th {
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.55rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.movesTable td {
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  text-transform: capitalize;
+}
+
+.movesTable tr:last-child td {
+  border-bottom: none;
+}
+
+.movesTable tr:hover td {
+  background: rgba(255, 255, 255, 0.03);
+}

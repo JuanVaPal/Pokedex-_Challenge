@@ -1,3 +1,5 @@
+import styles from './Footer.module.css';
+
 /**
  * Footer — Componente de pie de página estandarizado.
  *
@@ -21,25 +23,25 @@ function Footer({ showVersion = false, showApiCredit = false, children = null })
   const APP_VERSION = '1.0.0';
 
   return (
-    <footer className="footer">
-      <div className="footer__inner">
+    <footer className={styles.footer}>
+      <div className={styles.inner}>
 
         {children && (
-          <div className="footer__custom">{children}</div>
+          <div className={styles.customContent}>{children}</div>
         )}
 
-        <div className="footer__meta">
+        <div className={styles.meta}>
           {showVersion && (
-            <span className="footer__version">v{APP_VERSION}</span>
+            <span className={styles.version}>v{APP_VERSION}</span>
           )}
           {showApiCredit && (
-            <span className="footer__credit">
+            <span className={styles.credit}>
               Datos:{' '}
               <a
                 href="https://pokeapi.co"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="footer__link"
+                className={styles.link}
               >
                 PokéAPI
               </a>

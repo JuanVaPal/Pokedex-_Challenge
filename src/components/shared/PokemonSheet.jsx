@@ -1,25 +1,36 @@
-import { useState, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import { X } from 'lucide-react';
 import InfoTab from '../register/InfoTab';
 import EvolutionTab from '../register/EvolutionTab';
 import LoreTab from '../register/LoreTab';
 import CombatTab from '../register/CombatTab';
+import BreedingTab from '../register/BreedingTab';
+import VariationsTab from '../register/VariationsTab';
 import usePokemonRegister from '../../hooks/usePokemonRegister';
+import useClickOutside from '../../hooks/useClickOutside';
+import TypeBadge from '../global/TypeBadge';
+import AvatarCard from '../global/AvatarCard';
+import styles from './PokemonSheet.module.css';
+import tabStyles from './Tabs.module.css';
 
-const TABS = [
+const MAIN_TABS = [
   { id: 'info',      label: 'Información' },
   { id: 'combat',    label: 'Combate'     },
   { id: 'evolution', label: 'Evolución'   },
-  { id: 'lore',      label: 'Lore'        },
+];
+
+const MORE_TABS = [
+  { id: 'variations', label: 'Variaciones' },
+  { id: 'breeding',  label: 'Biología'    },
+  { id: 'lore',      label: 'Historia'    },
 ];
 
 /**
  * PokemonSheet — Ficha técnica pura de un Pokémon (Hero + Tabs).
- * Se puede reutilizar tanto en la página completa como en un Modal.
- * Rediseñado estilo Clash Royale.
  *
- * @param {{ pokemon: Object }} props
+ * @param {{ pokemon: Object, onClose?: () => void }} props
  */
-function PokemonSheet({ pokemon }) {
+function PokemonSheet({ pokemon, onClose }) {
   const [activeTab, setActiveTab] = useState('info');
   const [heroSprite, setHeroSprite] = useState(
     pokemon?.sprites?.other?.['official-artwork']?.front_default ??
@@ -27,96 +38,147 @@ function PokemonSheet({ pokemon }) {
     null
   );
   const [spriteVisible, setSpriteVisible] = useState(true);
+  const [showMore, setShowMore] = useState(false);
+
+  const dropdownRef = useClickOutside(() => setShowMore(false));
 
   const { species, evolutionSteps, loading, error } = usePokemonRegister(pokemon);
 
-  const name = pokemon?.name
-    ? pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)
-    : '???';
-  const dexNumber = pokemon?.id ? String(pokemon.id).padStart(3, '0') : '???';
+  const [displayPokemon, setDisplayPokemon] = useState(pokemon);
+
+  useEffect(() => {
+    setDisplayPokemon(pokemon);
+  }, [pokemon]);
 
   const infoSprite =
     pokemon?.sprites?.other?.['official-artwork']?.front_default ??
     pokemon?.sprites?.front_default ??
     null;
 
+  useEffect(() => {
+    if (activeTab !== 'evolution' && activeTab !== 'variations') {
+      setDisplayPokemon(pokemon);
+      setHeroSprite(infoSprite);
+    }
+  }, [activeTab, pokemon, infoSprite]);
+
+  const displayName = displayPokemon?.name
+    ? displayPokemon.name.charAt(0).toUpperCase() + displayPokemon.name.slice(1)
+    : '???';
+
   function handleTabChange(tabId) {
-    if (tabId === 'info' || tabId === 'combat') setHeroSprite(infoSprite);
     setActiveTab(tabId);
   }
 
-  const handleSpriteChange = useCallback((newSprite) => {
-    setSpriteVisible(false);
-    setTimeout(() => {
-      setHeroSprite(newSprite);
-      setSpriteVisible(true);
-    }, 300);
+  const handleHeroDataChange = useCallback((detail) => {
+    if (detail) {
+      setDisplayPokemon(detail);
+      const newSprite = detail.sprites?.other?.['official-artwork']?.front_default 
+        || detail.sprites?.front_default;
+      
+      setSpriteVisible(false);
+      setTimeout(() => {
+        setHeroSprite(newSprite);
+        setSpriteVisible(true);
+      }, 300);
+    }
   }, []);
 
+  const isMoreActive = MORE_TABS.some(t => t.id === activeTab);
+  const activeMoreTab = MORE_TABS.find(t => t.id === activeTab);
+  const moreLabel = isMoreActive ? `Más (${activeMoreTab.label}) ▾` : 'Más ▾';
+
   return (
-    <div className="cr-card-container">
+    <div className={styles.cardContainer}>
       {/* ── Hero: sprite 3D flotante (Sobresale de la tarjeta) ── */}
-      <div className="pokemon-hero cr-hero-layer">
-        <div className="pokemon-hero__glow" />
+      <div className={styles.heroLayer}>
+        <div className={styles.pokemonHeroGlow} />
         {heroSprite ? (
-          <img
-            key={activeTab === 'evolution' ? heroSprite : 'base-sprite'}
-            src={activeTab === 'evolution' ? heroSprite : infoSprite}
-            alt={`Sprite 3D de ${name}`}
-            className={`pokemon-hero__sprite ${spriteVisible ? 'pokemon-hero__sprite--visible' : 'pokemon-hero__sprite--hidden'}`}
-          />
+          <div className={`${styles.pokemonHeroContainer} ${spriteVisible ? styles.pokemonHeroSpriteVisible : styles.pokemonHeroSpriteHidden}`}>
+            <img
+              key={heroSprite}
+              src={heroSprite}
+              alt={`Sprite 3D de ${displayName}`}
+              className={styles.pokemonHeroSprite}
+            />
+          </div>
         ) : (
-          <div className="pokemon-hero__no-sprite">?</div>
+          <div className={styles.pokemonHeroNoSprite}>?</div>
         )}
       </div>
 
       {/* ── Tarjeta Estilo Clash Royale ─────────────────────────── */}
-      <main className="cr-register-sheet">
+      <main className={styles.registerSheet}>
+        {/* Botón de cerrar integrado en la esquina superior derecha */}
+        {onClose && (
+          <button className={styles.closeBtn} onClick={onClose} aria-label="Cerrar">
+            <X size={20} strokeWidth={3} />
+          </button>
+        )}
+
         {/* Cabecera de la carta */}
-        <header className="cr-sheet-header">
-          {/* Avatar Cuadrado Izquierdo */}
-          <div className="cr-avatar-frame">
-            <span className="cr-avatar-number">#{dexNumber}</span>
-            <img src={pokemon?.sprites?.front_default} alt="Avatar" className="cr-avatar-img" />
-          </div>
+        <header className={styles.sheetHeader}>
+          {/* Avatar Cuadrado Izquierdo con ID por fuera */}
+          <AvatarCard id={displayPokemon?.id} />
           
           {/* Nombre, Nivel y Badges */}
-          <div className="cr-header-info">
-            <h2 className="cr-sheet-name">{name}</h2>
-            <span className="cr-sheet-level">Nivel 15</span>
-            <div className="cr-sheet-badges">
-              <div className="cr-badge cr-badge--quality">
-                <span className="cr-badge__label">CALIDAD</span>
-                <span className="cr-badge__value">{species?.is_legendary ? 'Legendaria' : (species?.is_mythical ? 'Mítica' : 'Común')}</span>
-              </div>
-              <div className="cr-badge cr-badge--type">
-                <span className="cr-badge__label">TIPO</span>
-                <span className="cr-badge__value" style={{ textTransform: 'capitalize' }}>
-                  {pokemon?.types?.[0]?.type?.name || 'Tropa'}
-                </span>
-              </div>
+          <div className={styles.headerInfo}>
+            <h2 className={styles.sheetName}>{displayName}</h2>
+            <span className={styles.sheetLevel}>Nivel 15</span>
+            <div className="flex gap-2 flex-wrap mt-1">
+              {displayPokemon?.types?.map(({ type }) => (
+                <TypeBadge key={type.name} typeName={type.name} small />
+              ))}
             </div>
           </div>
         </header>
 
-        {/* Tabs de Navegación (Restaurado a la parte superior) */}
-        <nav className="tabs" role="tablist" aria-label="Secciones de la ficha">
-          {TABS.map((tab) => (
+        {/* Tabs de Navegación con Menú Desplegable "Más" */}
+        <nav className={tabStyles.tabs} role="tablist" aria-label="Secciones de la ficha">
+          {MAIN_TABS.map((tab) => (
             <button
               key={tab.id}
               id={`tab-${tab.id}`}
               role="tab"
               aria-selected={activeTab === tab.id}
-              className={`tab-btn ${activeTab === tab.id ? 'tab-btn--active' : ''}`}
+              className={`${tabStyles.tabBtn} ${activeTab === tab.id ? tabStyles.tabBtnActive : ''}`}
               onClick={() => handleTabChange(tab.id)}
             >
               {tab.label}
             </button>
           ))}
+
+          {/* Menú Desplegable "Más" para los tabs restantes */}
+          <div className={tabStyles.moreDropdownContainer} ref={dropdownRef}>
+            <button
+              type="button"
+              className={`${tabStyles.moreDropdownBtn} ${isMoreActive ? tabStyles.moreDropdownBtnActive : ''}`}
+              onClick={() => setShowMore(!showMore)}
+            >
+              {moreLabel}
+            </button>
+            {showMore && (
+              <div className={tabStyles.dropdownMenu}>
+                {MORE_TABS.map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    className={`${tabStyles.dropdownItem} ${activeTab === tab.id ? tabStyles.dropdownItemActive : ''}`}
+                    onClick={() => {
+                      handleTabChange(tab.id);
+                      setShowMore(false);
+                    }}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </nav>
 
         {/* Contenido del tab */}
-        <div className="cr-tab-content">
+        <div className={styles.tabContent}>
           {loading && (
             <div className="state-center" role="status">
               <div className="loader" aria-hidden="true" />
@@ -131,7 +193,7 @@ function PokemonSheet({ pokemon }) {
           )}
 
           {!loading && !error && (
-            <div className="cr-tab-scroll-area">
+            <div className={styles.tabScrollArea}>
               <div hidden={activeTab !== 'info'}>
                 <InfoTab pokemon={pokemon} species={species} />
               </div>
@@ -141,12 +203,24 @@ function PokemonSheet({ pokemon }) {
               <div hidden={activeTab !== 'evolution'}>
                 <EvolutionTab
                   evolutionSteps={evolutionSteps}
-                  onSpriteChange={handleSpriteChange}
+                  onHeroDataChange={handleHeroDataChange}
                   isActive={activeTab === 'evolution'}
+                  pokemonName={displayPokemon?.name}
+                />
+              </div>
+              <div hidden={activeTab !== 'variations'}>
+                <VariationsTab
+                  species={species}
+                  onHeroDataChange={handleHeroDataChange}
+                  isActive={activeTab === 'variations'}
+                  pokemonName={displayPokemon?.name}
                 />
               </div>
               <div hidden={activeTab !== 'lore'}>
                 <LoreTab species={species} />
+              </div>
+              <div hidden={activeTab !== 'breeding'}>
+                <BreedingTab species={species} />
               </div>
             </div>
           )}

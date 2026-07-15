@@ -1,0 +1,142 @@
+.card {
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.imageContainer {
+  position: relative;
+  margin: 1.5rem auto 0;
+}
+
+.sprite {
+  transition: all 0.4s ease-in-out;
+}
+
+.spriteBase {
+  opacity: 1;
+  transform: scale(1);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.1));
+}
+
+.spriteHover {
+  opacity: 0;
+  transform: scale(0.8) translateY(20px);
+  filter: drop-shadow(0 15px 25px rgba(233, 196, 106, 0.5));
+}
+
+.card:hover .spriteBase {
+  opacity: 0;
+  transform: scale(0.9) translateY(-10px);
+}
+
+.card:hover .spriteHover {
+  opacity: 1;
+  transform: scale(1.2) translateY(-15px);
+}
+
+.pokeballWatermark {
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 260px;
+  height: 260px;
+  pointer-events: none;
+  z-index: 0;
+  transform: rotate(-15deg);
+}
+
+.pokeballImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.12;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem; /* Reducido de 1.25rem */
+}
+
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.2rem 0.5rem;
+}
+
+.infoColFull {
+  grid-column: span 2;
+  width: 70%;
+  margin: 0 auto;
+}
+
+.infoLabel {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #1e293b; /* Color oscuro */
+  font-weight: 800;
+}
+
+.infoValue {
+  font-size: 1.15rem; /* Aumentado de 0.95rem */
+  font-weight: 900;
+  color: #0f172a; /* Color oscuro más fuerte para el valor */
+}
+
+.buttonRow {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0.75rem 0.25rem 1.25rem; /* Margen inferior para subirlos */
+}
+
+.btnSecondary {
+  flex: 1;
+  background-color: #1e293b; /* Gris oscuro / Azul pizarra oscuro que resalta */
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.75rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: all 0.25s ease;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btnSecondary:hover {
+  background-color: #0f172a;
+  transform: translateY(-1px);
+}
+
+.btnPrimary {
+  flex: 1;
+  background-color: #0f172a; /* Azul pizarra muy oscuro / Casi negro */
+  color: #ffffff;
+  border: none;
+  padding: 0.75rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  transition: all 0.25s ease;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.btnPrimary:hover {
+  background-color: #020617; /* Negro absoluto */
+  transform: translateY(-1px);
+}
+
+

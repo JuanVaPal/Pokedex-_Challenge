@@ -1,0 +1,39 @@
+.topbarSecondLevel {
+  display: grid;
+  grid-template-columns: 3fr 4fr 3fr;
+  align-items: center;
+  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.75rem 1.5rem;
+  gap: 1.5rem;
+  min-height: 60px;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  padding-left: 3.5rem; /* Margen mayor del lado izquierdo */
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  white-space: nowrap;
+  line-height: 1.2;
+}

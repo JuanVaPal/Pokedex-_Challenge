@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 
+import styles from './Modal.module.css';
+
 /**
  * Modal — Componente base para renderizar modales usando React Portals.
  * Bloquea el scroll del fondo cuando está abierto.
@@ -26,11 +28,8 @@ function Modal({ isOpen, onClose, children }) {
   if (!isOpen) return null;
 
   return createPortal(
-    <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close-btn" onClick={onClose} aria-label="Cerrar modal">
-          ×
-        </button>
+    <div className={styles.overlay} onClick={onClose} role="dialog" aria-modal="true">
+      <div className={styles.content} onClick={(e) => e.stopPropagation()}>
         {children}
       </div>
     </div>,

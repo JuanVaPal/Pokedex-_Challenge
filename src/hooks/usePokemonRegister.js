@@ -112,7 +112,7 @@ function usePokemonRegister(pokemon) {
               detail?.sprites?.front_default ??
               null;
 
-            return { ...step, sprite };
+            return { ...step, sprite, detail };
           })
         );
 

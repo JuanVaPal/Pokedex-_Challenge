@@ -47,17 +47,13 @@ function usePokemons({ searchQuery = '', typeFilters = [] } = {}) {
           
           const typeResults = await Promise.all(typePromises); // Array de arrays
           
-          // Unión de resultados (si tiene CUALQUIERA de los tipos seleccionados)
-          const uniqueNames = new Set();
-          baseList = [];
-          typeResults.forEach(arr => {
-            arr.forEach(p => {
-              if (!uniqueNames.has(p.name)) {
-                uniqueNames.add(p.name);
-                baseList.push(p);
-              }
-            });
-          });
+          // Intersección de resultados (si tiene TODOS los tipos seleccionados)
+          baseList = typeResults[0] || [];
+          
+          for (let i = 1; i < typeResults.length; i++) {
+            const currentTypeSet = new Set(typeResults[i].map(p => p.name));
+            baseList = baseList.filter(p => currentTypeSet.has(p.name));
+          }
         } else {
           // Sin filtro de tipo, buscar en TODOS los nombres
           const key = `pokemon_all`;

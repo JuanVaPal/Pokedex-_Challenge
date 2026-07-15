@@ -1,0 +1,44 @@
+.breadcrumb {
+  width: 100%;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+}
+
+.link {
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  font-family: var(--font-main);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  transition: color var(--transition);
+}
+
+.link:hover {
+  color: #ff8fa3;
+}
+
+.current {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.separator {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  padding: 0 0.4rem;
+  opacity: 0.5;
+}

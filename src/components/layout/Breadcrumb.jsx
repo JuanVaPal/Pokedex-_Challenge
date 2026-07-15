@@ -1,3 +1,5 @@
+import styles from './Breadcrumb.module.css';
+
 /**
  * Breadcrumb — Muestra la ruta de navegación.
  *
@@ -9,25 +11,25 @@ function Breadcrumb({ items = [] }) {
   if (!items || items.length === 0) return null;
 
   return (
-    <nav className="breadcrumb" aria-label="Ruta de navegación">
-      <ol className="breadcrumb__list">
+    <nav className={styles.breadcrumb} aria-label="Ruta de navegación">
+      <ol className={styles.list}>
         {items.map((crumb, index) => (
-          <li key={index} className="breadcrumb__item">
+          <li key={index} className={styles.item}>
             {crumb.onClick ? (
               <button
-                className="breadcrumb__link"
+                className={styles.link}
                 onClick={crumb.onClick}
                 aria-label={`Ir a ${crumb.label}`}
               >
                 {crumb.label}
               </button>
             ) : (
-              <span className="breadcrumb__current" aria-current="page">
+              <span className={styles.current} aria-current="page">
                 {crumb.label}
               </span>
             )}
             {index < items.length - 1 && (
-              <span className="breadcrumb__separator" aria-hidden="true"> / </span>
+              <span className={styles.separator} aria-hidden="true"> / </span>
             )}
           </li>
         ))}

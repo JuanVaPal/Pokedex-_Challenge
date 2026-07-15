@@ -1,0 +1,44 @@
+.footer {
+  margin-top: auto;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  padding: 0.75rem 1.5rem;
+}
+
+.inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* By default, push meta to right if no children */
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.customContent {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.version,
+.credit {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.link {
+  color: var(--color-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
