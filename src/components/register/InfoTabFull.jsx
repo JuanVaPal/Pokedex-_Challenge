@@ -1,7 +1,7 @@
 import { Droplet, Heart, Swords, Shield, Wand2, ShieldAlert, Zap } from 'lucide-react';
 import TypeBadge, { TYPE_CONFIG } from '../global/TypeBadge';
-import StatsRadarChart from '../shared/StatsRadarChart';
-import styles from './InfoTabFull.module.css';
+import StatsRadarChart from '../global/StatsRadarChart';
+import styles from '../../styles/components/register/InfoTabFull.module.css';
 
 const SectionTitle = ({ children, isFirst }) => (
   <div className={`${isFirst ? '' : styles.sectionTitleSpacing} mb-14 border-b-2 border-gray-100 dark:border-gray-800 pb-4`}>
@@ -22,7 +22,6 @@ const FieldSection = ({ title, children, className = '' }) => (
   </div>
 );
 
-// Barra de progreso animada para Stats (Estilo Genshin)
 const StatBar = ({ label, value, max = 255, color, icon: Icon }) => (
   <div className="flex flex-col w-full">
     <div className={`flex items-center justify-between w-full ${styles.statBarHeader}`}>
@@ -48,7 +47,6 @@ function InfoTabFull({ pokemon, species }) {
   const abilities = pokemon.abilities || [];
   const habitat = species?.habitat?.name || 'Desconocido';
 
-  // Extraer stats
   const getStat = (name) => pokemon.stats?.find(s => s.stat.name === name)?.base_stat || 0;
   const statsData = {
     hp: getStat('hp'),
@@ -65,12 +63,12 @@ function InfoTabFull({ pokemon, species }) {
   return (
     <div className="animate-fadeIn pb-12 flex flex-col gap-4">
 
-      {/* ── CARACTERÍSTICAS ── */}
+      {}
       <section>
         <SectionTitle isFirst>Características</SectionTitle>
 
         <div className={`flex flex-col md:flex-row gap-8 ${styles.typesEnvironmentSpacing}`}>
-          {/* Tipos */}
+          {}
           <FieldSection title="Tipos" className="flex-1">
             <div className="flex gap-3 flex-wrap">
               {types.map(({ type }) => (
@@ -79,7 +77,7 @@ function InfoTabFull({ pokemon, species }) {
             </div>
           </FieldSection>
 
-          {/* Especialidades */}
+          {}
           <FieldSection title="Especialidades" className="flex-1">
             <div className="flex gap-3 flex-wrap items-start">
               {abilities.map(({ ability, is_hidden }) => (
@@ -93,7 +91,7 @@ function InfoTabFull({ pokemon, species }) {
           </FieldSection>
         </div>
 
-        {/* Entorno Ideal */}
+        {}
         <FieldSection title="Entorno Ideal" className="w-full">
           <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-800/50 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm flex items-center justify-between">
             <div>
@@ -106,12 +104,12 @@ function InfoTabFull({ pokemon, species }) {
         </FieldSection>
       </section>
 
-      {/* ── ESTADÍSTICAS ── */}
+      {}
       <section>
         <SectionTitle>Estadísticas</SectionTitle>
 
         <div className="flex flex-col xl:flex-row items-center gap-12 mt-8 pb-4">
-          {/* Barras de Stats */}
+          {}
           <div className="flex-1 w-full flex flex-col justify-center max-w-sm space-y-6">
             <StatBar icon={Heart} label="Puntos de vida" value={statsData.hp} color="#ef4444" />
             <StatBar icon={Swords} label="Ataque" value={statsData.attack} color="#f97316" />
@@ -121,7 +119,7 @@ function InfoTabFull({ pokemon, species }) {
             <StatBar icon={Zap} label="Velocidad" value={statsData.speed} color="#ec4899" />
           </div>
 
-          {/* Radar Chart */}
+          {}
           <div className="flex-1 w-full flex justify-center mt-8 xl:mt-0">
             <StatsRadarChart stats={pokemon.stats} color={mainColor} />
           </div>

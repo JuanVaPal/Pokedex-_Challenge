@@ -68,7 +68,6 @@ function BreedingTabFull({ species, pokemon }) {
           rels.no_damage_from.forEach(t => mults[t.name] *= 0.0);
         });
 
-        // Agrupar
         const grouped = {
           weak4x: [],
           weak2x: [],
@@ -101,7 +100,6 @@ function BreedingTabFull({ species, pokemon }) {
     };
   }, [pokemon?.id]);
 
-  // Datos de crianza
   const genderRatio = species.gender_rate;
   let genderText = '—';
   if (genderRatio === -1) genderText = 'Sin género';
@@ -191,7 +189,7 @@ function BreedingTabFull({ species, pokemon }) {
         </FieldSection>
       </div>
 
-      {/* ── EFECTIVIDAD DE TIPOS ── */}
+      {}
       <SectionTitle>Efectividad de Tipos</SectionTitle>
       
       {loadingRelations && (

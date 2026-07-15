@@ -17,7 +17,6 @@ function LoreTab({ species }) {
     );
   }
 
-  // Filtrar flavor texts en español o inglés, sin duplicados de texto
   const flavorEntries = (species.flavor_text_entries ?? [])
     .filter((e) => e.language.name === 'es' || e.language.name === 'en')
     .reduce((acc, entry) => {
@@ -28,13 +27,12 @@ function LoreTab({ species }) {
       }
       return acc;
     }, [])
-    .reverse(); // más recientes primero
+    .reverse(); 
 
   const activeEntry = selectedVersion
     ? flavorEntries.find((e) => e.version === selectedVersion)
     : flavorEntries[0];
 
-  // Datos de crianza
   const genderRatio = species.gender_rate;
   let genderText = '—';
   if (genderRatio === -1) genderText = 'Sin género';
@@ -63,7 +61,7 @@ function LoreTab({ species }) {
   return (
     <div className="lore-tab">
 
-      {/* ── Selector de versión ─────────────────────────────────────── */}
+      {}
       {flavorEntries.length > 0 && (
         <section className="register-section">
           <h3 className="register-section__title">Descripción Pokédex (Por Versión de Juego)</h3>
@@ -73,7 +71,7 @@ function LoreTab({ species }) {
 
           <div className="version-selector">
             {flavorEntries.slice(0, 8).map((entry) => {
-              // Formatear el nombre para que se vea más amigable
+              
               const formattedVersion = entry.version
                 .split('-')
                 .map(word => word.charAt(0).toUpperCase() + word.slice(1))
@@ -103,7 +101,7 @@ function LoreTab({ species }) {
         </section>
       )}
 
-      {/* ── Taxonomía ────────────────────────────────────────────────── */}
+      {}
       <section className="register-section">
         <h3 className="register-section__title">Taxonomía</h3>
         <div className="lore-grid">
@@ -125,7 +123,7 @@ function LoreTab({ species }) {
           </div>
         </div>
 
-        {/* Flags especiales */}
+        {}
         <div className="flags-row">
           {isLegendary && <span className="flag flag--legendary">⭐ Legendario</span>}
           {isMythical  && <span className="flag flag--mythical">✨ Mítico</span>}
@@ -133,7 +131,7 @@ function LoreTab({ species }) {
         </div>
       </section>
 
-      {/* ── Crianza ─────────────────────────────────────────────────── */}
+      {}
       <section className="register-section">
         <h3 className="register-section__title">Crianza</h3>
         <div className="lore-grid">

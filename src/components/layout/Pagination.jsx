@@ -1,6 +1,6 @@
 import React from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import styles from './Pagination.module.css';
+import styles from '../../styles/components/layout/Pagination.module.css';
 
 /**
  * Componente de paginación

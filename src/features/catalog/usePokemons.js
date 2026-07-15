@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
-import { getPokemonList, getPokemonDetails, getAllPokemonNames, getPokemonByType } from '../services/Api';
-import { getCache, setCache } from '../utils/cacheManager';
+import { getPokemonList, getPokemonDetails, getAllPokemonNames, getPokemonByType } from '../../services/Api';
+import { getCache, setCache } from '../../utils/cacheManager';
 
 const LIMIT = 24;
 
@@ -14,7 +14,6 @@ function usePokemons({ searchQuery = '', typeFilters = [] } = {}) {
   const [offset, setOffset]           = useState(0);
   const [totalCount, setTotalCount]   = useState(0);
 
-  // Reiniciar a la primera página si cambian los filtros
   useEffect(() => {
     setOffset(0);
   }, [searchQuery, typeFilters]);
@@ -30,11 +29,9 @@ function usePokemons({ searchQuery = '', typeFilters = [] } = {}) {
       const isSearching = searchQuery.trim() !== '' || typeFilters.length > 0;
 
       if (isSearching) {
-        // --- MODO BÚSQUEDA Y FILTROS (Global) ---
         let baseList = [];
         
         if (typeFilters.length > 0) {
-          // Obtener por cada tipo activo
           const typePromises = typeFilters.map(t => {
             const key = `pokemon_type_${t.id}`;
             let cached = getCache(key);
@@ -45,9 +42,8 @@ function usePokemons({ searchQuery = '', typeFilters = [] } = {}) {
             });
           });
           
-          const typeResults = await Promise.all(typePromises); // Array de arrays
+          const typeResults = await Promise.all(typePromises);
           
-          // Intersección de resultados (si tiene TODOS los tipos seleccionados)
           baseList = typeResults[0] || [];
           
           for (let i = 1; i < typeResults.length; i++) {
@@ -55,7 +51,6 @@ function usePokemons({ searchQuery = '', typeFilters = [] } = {}) {
             baseList = baseList.filter(p => currentTypeSet.has(p.name));
           }
         } else {
-          // Sin filtro de tipo, buscar en TODOS los nombres
           const key = `pokemon_all`;
           let cached = getCache(key);
           if (!cached) {
@@ -65,18 +60,15 @@ function usePokemons({ searchQuery = '', typeFilters = [] } = {}) {
           baseList = cached;
         }
 
-        // Aplicar texto de búsqueda (contiene substring)
         if (searchQuery.trim() !== '') {
           const lowerQ = searchQuery.toLowerCase();
           baseList = baseList.filter(p => p.name.includes(lowerQ));
         }
 
         finalTotal = baseList.length;
-        // Paginación local sobre el array final filtrado
         resultsToFetch = baseList.slice(offset, offset + LIMIT);
 
       } else {
-        // --- MODO PAGINACIÓN NORMAL (Más rápido para el Home) ---
         const listCacheKey = `pokemon_list_${LIMIT}_${offset}`;
         let listData = getCache(listCacheKey);
 
@@ -91,7 +83,6 @@ function usePokemons({ searchQuery = '', typeFilters = [] } = {}) {
 
       setTotalCount(finalTotal);
 
-      // --- 2. Detalles individuales (con caché por nombre) ---
       const detailPromises = resultsToFetch.map(({ name, url }) => {
         const detailCacheKey = `pokemon_detail_${name}`;
         const cached = getCache(detailCacheKey);
@@ -115,12 +106,10 @@ function usePokemons({ searchQuery = '', typeFilters = [] } = {}) {
     }
   }, [offset, searchQuery, typeFilters]);
 
-  // Se ejecuta cada vez que cambia el offset, o los filtros
   useEffect(() => {
     fetchPage();
   }, [fetchPage]);
 
-  // Funciones de Paginación
   const currentPage = Math.floor(offset / LIMIT) + 1;
   const totalPages  = Math.ceil(totalCount / LIMIT);
 

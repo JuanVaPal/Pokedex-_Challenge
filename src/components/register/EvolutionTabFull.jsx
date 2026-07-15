@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { getCache, setCache } from '../../utils/cacheManager';
 import { Heart, Swords, Shield, Wand2, ShieldAlert, Zap } from 'lucide-react';
-import StatsRadarChart from '../shared/StatsRadarChart';
+import StatsRadarChart from '../global/StatsRadarChart';
 import { TYPE_CONFIG } from '../global/TypeBadge';
-import infoStyles from './InfoTabFull.module.css';
+import infoStyles from '../../styles/components/register/InfoTabFull.module.css';
 
 const SectionTitle = ({ children, isFirst }) => (
   <div className={`${isFirst ? '' : 'mt-24'} mb-14 border-b-2 border-gray-100 dark:border-gray-800 pb-4`}>
@@ -69,20 +69,27 @@ function EvolutionTabFull({ evolutionSteps, onHeroDataChange, isActive, onNaviga
   const timerRef                      = useRef(null);
   const hasNavigatedRef               = useRef(false);
 
-  useEffect(() => {
-    if (!isActive || !evolutionSteps || evolutionSteps.length <= 1) return;
+  const initialSyncRef                = useRef(false);
 
-    const currentIdx = evolutionSteps.findIndex(s => s.name.toLowerCase() === pokemonName.toLowerCase());
-    const startIdx = currentIdx !== -1 ? currentIdx : 0;
-    setActiveIndex(startIdx);
+  useEffect(() => {
+    if (!isActive || !evolutionSteps || evolutionSteps.length <= 1) {
+      initialSyncRef.current = false;
+      return;
+    }
+
+    if (!initialSyncRef.current) {
+      const currentIdx = evolutionSteps.findIndex(s => s.name.toLowerCase() === pokemonName?.toLowerCase());
+      const startIdx = currentIdx !== -1 ? currentIdx : 0;
+      setActiveIndex(startIdx);
+      initialSyncRef.current = true;
+    }
 
     let startTimeout;
-    
-    // Leer bandera del cache global (sobrevive a desmontajes por cambio de ruta)
+
     const justNavigated = getCache('just_navigated_evolution');
 
     if (justNavigated) {
-      setCache('just_navigated_evolution', false); // Consumir bandera
+      setCache('just_navigated_evolution', false); 
       startTimeout = setTimeout(() => {
         timerRef.current = setInterval(() => {
           setFading(true);
@@ -91,7 +98,7 @@ function EvolutionTabFull({ evolutionSteps, onHeroDataChange, isActive, onNaviga
             setFading(false);
           }, 350);
         }, 2500);
-      }, 10000); // Esperar 10 segundos
+      }, 10000); 
     } else {
       timerRef.current = setInterval(() => {
         setFading(true);
@@ -106,9 +113,11 @@ function EvolutionTabFull({ evolutionSteps, onHeroDataChange, isActive, onNaviga
       clearTimeout(startTimeout);
       clearInterval(timerRef.current);
     };
-  }, [isActive, evolutionSteps, pokemonName]);
+  }, [isActive, evolutionSteps]);
 
   useEffect(() => {
+    if (!isActive) return;
+    
     if (evolutionSteps?.[activeIndex] && onHeroDataChange) {
       const step = evolutionSteps[activeIndex];
       const detail = step.detail || getCache(`pokemon_detail_${step.name}`);
@@ -116,12 +125,11 @@ function EvolutionTabFull({ evolutionSteps, onHeroDataChange, isActive, onNaviga
         onHeroDataChange(detail);
       }
     }
-  }, [activeIndex, evolutionSteps, onHeroDataChange]);
+  }, [activeIndex, evolutionSteps, onHeroDataChange, isActive]);
 
   function handleStepClick(index) {
     clearInterval(timerRef.current);
-    
-    // Registrar bandera de navegación en caché global
+
     setCache('just_navigated_evolution', true);
     
     const step = evolutionSteps[index];
@@ -130,7 +138,7 @@ function EvolutionTabFull({ evolutionSteps, onHeroDataChange, isActive, onNaviga
     if (cached && onNavigateToPokemon) {
       onNavigateToPokemon(cached);
     } else {
-      // Fallback a solo anclar si no hay caché o no hay función de navegación
+      
       setFading(true);
       setTimeout(() => {
         setActiveIndex(index);
@@ -154,8 +162,6 @@ function EvolutionTabFull({ evolutionSteps, onHeroDataChange, isActive, onNaviga
       speed: detail.stats.find(s => s.stat.name === 'speed')?.base_stat || 0,
     };
   };
-
-
 
   if (!evolutionSteps || evolutionSteps.length <= 1) {
     return (
@@ -189,7 +195,7 @@ function EvolutionTabFull({ evolutionSteps, onHeroDataChange, isActive, onNaviga
             return (
               <div key={step.name} className="flex flex-col md:flex-row items-center gap-6 md:gap-4">
                 
-                {/* Flecha + Condición */}
+                {}
                 {index > 0 && (
                   <div className="flex flex-col items-center justify-center px-2">
                     <span className="text-gray-300 dark:text-gray-600 font-bold text-xl mb-1 hidden md:block">→</span>
@@ -202,7 +208,7 @@ function EvolutionTabFull({ evolutionSteps, onHeroDataChange, isActive, onNaviga
                   </div>
                 )}
 
-                {/* Etapa */}
+                {}
                 <button
                   onClick={() => handleStepClick(index)}
                   className={`relative flex flex-col items-center justify-center w-28 h-32 rounded-2xl border transition-all duration-300 cursor-pointer ${
@@ -229,7 +235,7 @@ function EvolutionTabFull({ evolutionSteps, onHeroDataChange, isActive, onNaviga
           })}
         </div>
 
-        {/* ── Panel de Estadísticas (Dinámico) ── */}
+        {}
         {currentStats && (
           <div className="mt-20 pt-8 border-t border-gray-100 dark:border-gray-800">
             <h4 className="text-[11px] font-extrabold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-10 text-center">
@@ -237,7 +243,7 @@ function EvolutionTabFull({ evolutionSteps, onHeroDataChange, isActive, onNaviga
             </h4>
             
             <div className="flex flex-col xl:flex-row items-center gap-12 mt-8">
-              {/* Barras de Stats */}
+              {}
               <div className="flex-1 w-full flex flex-col justify-center max-w-sm space-y-6">
                 <StatBar icon={Heart} label="Puntos de vida" value={currentStats.hp} diff={prevStats ? currentStats.hp - prevStats.hp : null} color="#ef4444" />
                 <StatBar icon={Swords} label="Ataque" value={currentStats.attack} diff={prevStats ? currentStats.attack - prevStats.attack : null} color="#f97316" />
@@ -247,7 +253,7 @@ function EvolutionTabFull({ evolutionSteps, onHeroDataChange, isActive, onNaviga
                 <StatBar icon={Zap} label="Velocidad" value={currentStats.speed} diff={prevStats ? currentStats.speed - prevStats.speed : null} color="#ec4899" />
               </div>
 
-              {/* Radar Chart */}
+              {}
               <div className="flex-1 w-full flex justify-center mt-8 xl:mt-0">
                 <StatsRadarChart 
                   stats={currentStats.raw} 

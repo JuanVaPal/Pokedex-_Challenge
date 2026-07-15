@@ -5,16 +5,7 @@ import React from 'react';
  * Construido con SVG nativo.
  */
 function StatsRadarChart({ stats, color = '#3b82f6' }) {
-  // Stats mapping:
-  // 0: HP (Top)
-  // 1: Attack (Top-Right)
-  // 2: Defense (Bottom-Right)
-  // 3: Speed (Bottom)
-  // 4: Sp. Def (Bottom-Left)
-  // 5: Sp. Atk (Top-Left)
-  // La PokeAPI devuelve: hp, attack, defense, special-attack, special-defense, speed
-  // Ordenamos para el radar:
-  
+
   const getStat = (name) => stats?.find(s => s.stat.name === name)?.base_stat || 0;
   
   const data = [
@@ -28,22 +19,20 @@ function StatsRadarChart({ stats, color = '#3b82f6' }) {
 
   const labels = ['HP', 'ATQ', 'DEF', 'VEL', 'DEF.E', 'ATQ.E'];
 
-  const MAX_STAT = 150; // Valor de referencia para el límite exterior
+  const MAX_STAT = 150; 
   const size = 240;
   const center = size / 2;
-  const radius = (size / 2) - 30; // Dejar espacio para labels
+  const radius = (size / 2) - 30; 
 
-  // Ángulos para el hexágono (empezando desde arriba, -90 grados)
   const angles = [
-    -Math.PI / 2,         // Top (HP)
-    -Math.PI / 6,         // Top-Right (ATQ)
-    Math.PI / 6,          // Bottom-Right (DEF)
-    Math.PI / 2,          // Bottom (VEL)
-    5 * Math.PI / 6,      // Bottom-Left (DEF.E)
-    7 * Math.PI / 6,      // Top-Left (ATQ.E)
+    -Math.PI / 2,         
+    -Math.PI / 6,         
+    Math.PI / 6,          
+    Math.PI / 2,          
+    5 * Math.PI / 6,      
+    7 * Math.PI / 6,      
   ];
 
-  // Calcular puntos para un polígono dado un array de valores (0 a MAX_STAT)
   const getPolygonPoints = (values) => {
     return values.map((val, i) => {
       const r = Math.min(val / MAX_STAT, 1) * radius;
@@ -53,19 +42,17 @@ function StatsRadarChart({ stats, color = '#3b82f6' }) {
     }).join(' ');
   };
 
-  // Puntos del fondo (máximo)
   const bgPoints = getPolygonPoints([MAX_STAT, MAX_STAT, MAX_STAT, MAX_STAT, MAX_STAT, MAX_STAT]);
-  // Puntos de los stats reales
+  
   const statPoints = getPolygonPoints(data);
 
-  // Niveles del grid (hexágonos concéntricos)
   const gridLevels = [0.25, 0.5, 0.75, 1];
 
   return (
     <div className="flex flex-col items-center justify-center w-full">
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="overflow-visible">
         
-        {/* Dibujar Grid (Hexágonos concéntricos) */}
+        {}
         {gridLevels.map((level) => {
           const pts = getPolygonPoints([MAX_STAT * level, MAX_STAT * level, MAX_STAT * level, MAX_STAT * level, MAX_STAT * level, MAX_STAT * level]);
           return (
@@ -80,7 +67,7 @@ function StatsRadarChart({ stats, color = '#3b82f6' }) {
           );
         })}
 
-        {/* Ejes desde el centro a los vértices */}
+        {}
         {angles.map((angle, i) => {
           const x2 = center + radius * Math.cos(angle);
           const y2 = center + radius * Math.sin(angle);
@@ -98,7 +85,7 @@ function StatsRadarChart({ stats, color = '#3b82f6' }) {
           );
         })}
 
-        {/* Polígono de Datos */}
+        {}
         <polygon
           points={statPoints}
           fill={color}
@@ -109,7 +96,7 @@ function StatsRadarChart({ stats, color = '#3b82f6' }) {
           className="transition-all duration-700 ease-in-out"
         />
 
-        {/* Puntos en los vértices de los datos */}
+        {}
         {data.map((val, i) => {
           const r = Math.min(val / MAX_STAT, 1) * radius;
           const x = center + r * Math.cos(angles[i]);
@@ -127,12 +114,12 @@ function StatsRadarChart({ stats, color = '#3b82f6' }) {
           );
         })}
 
-        {/* Etiquetas de texto */}
+        {}
         {labels.map((label, i) => {
           const rLabel = radius + 15;
           const x = center + rLabel * Math.cos(angles[i]);
           const y = center + rLabel * Math.sin(angles[i]);
-          // Ajustes finos de alineación
+          
           let anchor = 'middle';
           if (i === 1 || i === 2) anchor = 'start';
           if (i === 4 || i === 5) anchor = 'end';

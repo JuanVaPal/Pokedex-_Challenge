@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TopBar from '../components/layout/TopBar';
 import TopBarSecondLevel from '../components/layout/TopBarSecondLevel';
-import SearchBarWithFilters from '../components/layout/SearchBarWithFilters';
+import SearchBarWithFilters from '../components/global/SearchBarWithFilters';
 import Footer from '../components/layout/Footer';
-import PokemonFullScreenSheet from '../components/shared/PokemonFullScreenSheet';
-import { FILTER_CATEGORIES } from '../utils/filterConfig';
-import styles from './PokemonRegister.module.css';
+import PokemonFullScreenSheet from '../components/modals/PokemonFullScreenSheet';
+import usePokemonTypes from '../features/catalog/usePokemonTypes';
+import styles from '../styles/screens/PokemonRegister.module.css';
 
 /**
  * PokemonRegister — Pantalla de ficha técnica detallada de un Pokémon.
@@ -18,6 +18,7 @@ import styles from './PokemonRegister.module.css';
  */
 function PokemonRegister({ pokemon, pokemonList = [], currentIndex = 0 }) {
   const navigate = useNavigate();
+  const { categories } = usePokemonTypes();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilters, setActiveFilters] = useState([]);
 
@@ -26,7 +27,6 @@ function PokemonRegister({ pokemon, pokemonList = [], currentIndex = 0 }) {
     : '???';
   const dexNumber = pokemon?.id ? String(pokemon.id).padStart(3, '0') : '???';
 
-  // Navegación entre registros
   const hasPrev  = currentIndex > 0;
   const hasNext  = currentIndex < pokemonList.length - 1;
 
@@ -64,8 +64,6 @@ function PokemonRegister({ pokemon, pokemonList = [], currentIndex = 0 }) {
       }
       return newFilters;
     });
-    // Navegar inmediatamente a Home con los filtros actualizados
-    // Usamos setTimeout para asegurar que el estado asíncrono se refleje, o simplemente lo pasamos directamente
     setTimeout(() => {
       navigate('/', { state: { searchQuery, activeFilters: newFilters } });
     }, 0);
@@ -88,10 +86,8 @@ function PokemonRegister({ pokemon, pokemonList = [], currentIndex = 0 }) {
 
   return (
     <div className={styles.registerScreen}>
-      {/* ── TopBar nivel 1 ──────────────────────────────────────────── */}
       <TopBar showLogo title="Pokédex" />
 
-      {/* ── TopBar nivel 2 ──────────────────────────────────────────── */}
       <TopBarSecondLevel
         breadcrumb={[
           { label: 'Inicio', onClick: () => navigate('/') },
@@ -107,7 +103,7 @@ function PokemonRegister({ pokemon, pokemonList = [], currentIndex = 0 }) {
               activeFilters={activeFilters}
               onToggleFilter={handleToggleFilter}
               onRemoveFilter={handleRemoveFilter}
-              filterCategories={FILTER_CATEGORIES}
+              filterCategories={categories}
               placeholder="Buscar Pokémon... (Enter)"
             />
           </div>
@@ -121,7 +117,6 @@ function PokemonRegister({ pokemon, pokemonList = [], currentIndex = 0 }) {
         }}
       />
 
-      {/* ── Contenido Principal (Ficha) ─────────────────────────────── */}
       <main className={styles.sheetContainer}>
         <PokemonFullScreenSheet 
           pokemon={pokemon} 
@@ -129,7 +124,6 @@ function PokemonRegister({ pokemon, pokemonList = [], currentIndex = 0 }) {
         />
       </main>
 
-      {/* ── Footer ──────────────────────────────────────────────────── */}
       <Footer showApiCredit />
     </div>
   );

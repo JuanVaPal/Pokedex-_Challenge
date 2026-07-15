@@ -1,4 +1,4 @@
-import styles from './Breadcrumb.module.css';
+import styles from '../../styles/components/layout/Breadcrumb.module.css';
 
 /**
  * Breadcrumb — Muestra la ruta de navegación.

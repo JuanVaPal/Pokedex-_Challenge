@@ -4,7 +4,7 @@ import useClickOutside from '../../hooks/useClickOutside';
 import { useTheme } from '../../context/ThemeContext';
 import logoImg from '../../assets/Logo_pokemon.png';
 
-import styles from './TopBar.module.css';
+import styles from '../../styles/components/layout/TopBar.module.css';
 
 /**
  * TopBar — Nivel 1 del sistema de navegación estandarizado.
@@ -16,7 +16,6 @@ function TopBar({ showLogo = false, title = false, actions = null }) {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
 
-  // Cerrar el menú si se hace click afuera
   const profileRef = useClickOutside(() => setIsProfileOpen(false));
 
   return (
@@ -41,7 +40,7 @@ function TopBar({ showLogo = false, title = false, actions = null }) {
           </div>
         )}
         
-        {/* Profile / Theme Menu */}
+        {}
         <div className="profile-menu" ref={profileRef} style={{ position: 'relative' }}>
           <button 
             className="profile-btn" 
@@ -84,7 +83,7 @@ function TopBar({ showLogo = false, title = false, actions = null }) {
                   Modo Oscuro
                 </span>
                 
-                {/* Toggle Switch */}
+                {}
                 <button 
                   className={`theme-toggle ${theme === 'dark' ? 'theme-toggle--active' : ''}`}
                   onClick={toggleTheme}

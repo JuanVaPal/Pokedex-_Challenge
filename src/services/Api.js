@@ -90,7 +90,7 @@ export async function getAllPokemonNames() {
       throw new Error(`Error en API: ${response.status}`);
     }
     const data = await response.json();
-    return data.results; // Array<{ name: string, url: string }>
+    return data.results; 
   } catch (error) {
     console.error('Error fetching all pokemon names:', error);
     throw error;
@@ -108,11 +108,26 @@ export async function getPokemonByType(typeName) {
       throw new Error(`Error en API: ${response.status}`);
     }
     const data = await response.json();
-    // La respuesta tiene un arreglo "pokemon" donde cada item es { pokemon: { name, url }, slot }
+    
     return data.pokemon.map(p => p.pokemon); 
   } catch (error) {
     console.error(`Error fetching pokemon by type ${typeName}:`, error);
     throw error;
   }
 }
-
+/**
+ * Obtiene la lista completa de tipos de Pokémon.
+ */
+export async function getPokemonTypes() {
+  try {
+    const response = await fetch(`${BASE_URL}/type?limit=100`);
+    if (!response.ok) {
+      throw new Error(`Error en API al obtener tipos: ${response.status}`);
+    }
+    const data = await response.json();
+    return data.results; 
+  } catch (error) {
+    console.error('Error fetching pokemon types:', error);
+    throw error;
+  }
+}

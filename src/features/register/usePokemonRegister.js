@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { getPokemonSpecies, getEvolutionChain, getPokemonDetails } from '../services/Api';
-import { getCache, setCache } from '../utils/cacheManager';
+import { getPokemonSpecies, getEvolutionChain, getPokemonDetails } from '../../services/Api';
+import { getCache, setCache } from '../../utils/cacheManager';
 
 /**
  * Parsea el árbol recursivo de evolución de PokéAPI en un array plano de pasos.
@@ -24,7 +24,7 @@ function parseEvolutionChain(chain) {
       name: node.species.name,
       speciesUrl: node.species.url,
       evolutionDetails: node.evolution_details ?? [],
-      sprite: null, // se llenará luego con getPokemonDetails
+      sprite: null, 
     });
     node.evolves_to.forEach(traverse);
   }
@@ -61,12 +61,12 @@ function usePokemonRegister(pokemon) {
       setError(null);
 
       try {
-        // ── 1. Species ────────────────────────────────────────────────────
+        
         const speciesCacheKey = `pokemon_species_${pokemon.id}`;
         let speciesData = getCache(speciesCacheKey);
 
         if (!speciesData) {
-          // La URL de species viene del objeto base del pokémon
+          
           const speciesUrl = pokemon.species?.url;
           if (!speciesUrl) throw new Error('URL de especie no disponible.');
           speciesData = await getPokemonSpecies(speciesUrl);
@@ -76,7 +76,6 @@ function usePokemonRegister(pokemon) {
         if (cancelled) return;
         setSpecies(speciesData);
 
-        // ── 2. Evolution Chain ────────────────────────────────────────────
         const evolutionUrl = speciesData.evolution_chain?.url;
         if (!evolutionUrl) throw new Error('URL de cadena evolutiva no disponible.');
 
@@ -90,7 +89,6 @@ function usePokemonRegister(pokemon) {
 
         if (cancelled) return;
 
-        // ── 3. Parsear árbol + cargar sprites de cada evolución ───────────
         const steps = parseEvolutionChain(evoChainData.chain);
 
         const stepsWithSprites = await Promise.all(
@@ -99,8 +97,7 @@ function usePokemonRegister(pokemon) {
             let detail = getCache(detailCacheKey);
 
             if (!detail) {
-              // Construimos la URL del detalle desde la URL de species
-              // species URL: .../pokemon-species/1/ → detail URL: .../pokemon/1/
+
               const pokemonId = step.speciesUrl.split('/').filter(Boolean).pop();
               const detailUrl = `https://pokeapi.co/api/v2/pokemon/${pokemonId}/`;
               detail = await getPokemonDetails(detailUrl);
@@ -130,7 +127,6 @@ function usePokemonRegister(pokemon) {
 
     fetchRegisterData();
 
-    // Cleanup: evita actualizaciones de estado en componente desmontado
     return () => { cancelled = true; };
   }, [pokemon?.id]);
 

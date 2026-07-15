@@ -62,7 +62,6 @@ function LoreTabFull({ species }) {
 
   if (!species) return null;
 
-  // Filtrar flavor texts en español o inglés, sin duplicados de texto (como estaba antes)
   const flavorEntries = (species.flavor_text_entries ?? [])
     .filter((e) => e.language.name === 'es' || e.language.name === 'en')
     .reduce((acc, entry) => {
@@ -88,10 +87,10 @@ function LoreTabFull({ species }) {
         A lo largo de las distintas regiones y generaciones, los investigadores han documentado diferentes comportamientos y características sobre esta especie. Selecciona un juego para leer su registro.
       </p>
 
-      {/* ── Descripción del Pokémon (Reubicada: Ahora arriba) ── */}
+      {}
       {activeEntry && (
         <div className="bg-gradient-to-br from-yellow-50/50 to-amber-50/20 dark:from-gray-800/40 dark:to-gray-900/10 p-8 md:p-12 rounded-3xl border-2 border-amber-100/50 dark:border-gray-800/80 shadow-md relative overflow-hidden group mb-10">
-          {/* Decorative quote marks */}
+          {}
           <span className="absolute top-2 left-6 text-8xl font-serif text-amber-200/40 dark:text-gray-700/30 select-none z-0">
             “
           </span>
@@ -113,7 +112,7 @@ function LoreTabFull({ species }) {
         </div>
       )}
 
-      {/* ── Grid de versiones estilo cartuchos con portadas ── */}
+      {}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mb-10">
         {flavorEntries.slice(0, 16).map((entry) => {
           const cover = VERSION_COVERS[entry.version] || { id: 25, name: entry.version.replace(/-/g, ' ') };
@@ -121,12 +120,11 @@ function LoreTabFull({ species }) {
           const gifUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/${cover.id}.gif`;
           const isActive = activeEntry?.version === entry.version;
 
-          // Obtener los idiomas únicos disponibles para esta versión en específico
           const availableLangs = (species.flavor_text_entries ?? [])
             .filter(e => e.version.name === entry.version)
             .map(e => e.language.name)
             .filter((value, idx, self) => self.indexOf(value) === idx)
-            .slice(0, 5); // Limitar a las primeras 5 banderas para que quepan
+            .slice(0, 5); 
           
           return (
             <button
@@ -138,7 +136,7 @@ function LoreTabFull({ species }) {
                   : 'bg-white dark:bg-gray-900 border-gray-100 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700 hover:shadow-md'
               }`}
             >
-              {/* Lengueta de idiomas (se despliega en hover) */}
+              {}
               <div className="absolute top-0 left-0 right-0 h-6 bg-gray-100/90 dark:bg-gray-800/90 border-b border-gray-200 dark:border-gray-700 flex items-center justify-center gap-1.5 transition-transform duration-300 transform -translate-y-full group-hover:translate-y-0 z-20">
                 {availableLangs.map(lang => {
                   const cfg = LANG_CONFIG[lang] || { icon: Languages, color: '#9ca3af', label: lang.toUpperCase() };
@@ -151,7 +149,7 @@ function LoreTabFull({ species }) {
                 })}
               </div>
 
-              {/* Pokémon de Portada (Estática y Animación Showdown) - Agrandados a w-20 h-20 */}
+              {}
               <div className="w-20 h-20 mb-2 flex items-center justify-center relative">
                 <img 
                   src={imgUrl} 
@@ -169,12 +167,12 @@ function LoreTabFull({ species }) {
                   }`}
                   loading="lazy"
                   onError={(e) => {
-                    e.target.src = imgUrl; // fallback
+                    e.target.src = imgUrl; 
                   }}
                 />
               </div>
               
-              {/* Nombre del Juego */}
+              {}
               <span className={`text-[10px] font-black uppercase tracking-wider text-center line-clamp-2 mt-auto z-10 ${
                 isActive 
                   ? 'text-gray-900 dark:text-white font-extrabold' 

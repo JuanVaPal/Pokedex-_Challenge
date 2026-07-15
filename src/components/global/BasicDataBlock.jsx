@@ -22,7 +22,7 @@ function BasicDataBlock({ items = [], className = '' }) {
             <span className="text-sm md:text-lg font-black tracking-tight">{item.value}</span>
           </div>
           
-          {/* Separador vertical excepto en el último elemento */}
+          {}
           {index < items.length - 1 && (
             <div className="w-px bg-gray-900/10 h-10 md:h-12 mx-1 shrink-0"></div>
           )}

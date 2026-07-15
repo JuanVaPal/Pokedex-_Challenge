@@ -1,4 +1,4 @@
-import styles from './Footer.module.css';
+import styles from '../../styles/components/layout/Footer.module.css';
 
 /**
  * Footer — Componente de pie de página estandarizado.
@@ -12,11 +12,11 @@ import styles from './Footer.module.css';
  * }} props
  *
  * @example
- * // Pantalla principal: versión + crédito API
+ * 
  * <Footer showVersion showApiCredit />
  *
  * @example
- * // Pantalla de detalle: solo crédito API
+ * 
  * <Footer showApiCredit />
  */
 function Footer({ showVersion = false, showApiCredit = false, children = null }) {

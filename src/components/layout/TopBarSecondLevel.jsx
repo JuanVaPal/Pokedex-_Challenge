@@ -1,6 +1,6 @@
 import Breadcrumb from './Breadcrumb';
 import RegisterNavigator from './RegisterNavigator';
-import styles from './TopBarSecondLevel.module.css';
+import styles from '../../styles/components/layout/TopBarSecondLevel.module.css';
 
 /**
  * TopBarSecondLevel — Nivel 2 del sistema de navegación estandarizado.
@@ -31,7 +31,7 @@ function TopBarSecondLevel({
 }) {
   return (
     <div className={styles.topbarSecondLevel}>
-      {/* ── Izquierda (30%) ───────────────────────────────────────────── */}
+      {}
       <div className={styles.left}>
         {breadcrumb && breadcrumb.length > 0 && (
           <Breadcrumb items={breadcrumb} />
@@ -41,12 +41,12 @@ function TopBarSecondLevel({
         )}
       </div>
 
-      {/* ── Centro (40%) ──────────────────────────────────────────────── */}
+      {}
       <div className={styles.center}>
         {searchSlot}
       </div>
 
-      {/* ── Derecha (30%) ─────────────────────────────────────────────── */}
+      {}
       <div className={styles.right}>
         {registerNavigator && (
           <RegisterNavigator {...registerNavigator} />

@@ -26,7 +26,7 @@ const TYPE_CONFIG = {
   fairy:    { color: '#f9a8d4', icon: Sparkles, label: 'Hada' },
 };
 
-import styles from './TypeBadge.module.css';
+import styles from '../../styles/components/global/TypeBadge.module.css';
 
 /**
  * Etiqueta moderna estilo "pill" con borde y fondo translúcido.
@@ -48,7 +48,7 @@ function TypeBadge({ typeName, small, overrideLabel, inverted }) {
       } : { 
         borderColor: config.color, 
         color: config.color,
-        backgroundColor: `${config.color}15` // 15 es ~8% de opacidad en HEX
+        backgroundColor: `${config.color}15` 
       }}
     >
       <Icon size={small ? 14 : 16} strokeWidth={2.5} />

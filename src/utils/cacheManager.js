@@ -52,20 +52,18 @@ export function getCache(key) {
   try {
     entry = JSON.parse(raw);
   } catch {
-    // Dato corrupto: limpiar y forzar re-fetch
+    
     console.warn('[cacheManager] Dato corrupto eliminado para la clave:', key);
     localStorage.removeItem(key);
     return null;
   }
 
-  // Validar estructura mínima esperada
   if (!entry || typeof entry.timestamp !== 'number' || !('data' in entry)) {
     console.warn('[cacheManager] Estructura inválida eliminada para la clave:', key);
     localStorage.removeItem(key);
     return null;
   }
 
-  // Validar TTL
   const age = Date.now() - entry.timestamp;
   if (age > TTL_MS) {
     localStorage.removeItem(key);

@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { getCache, setCache } from '../../utils/cacheManager';
 import { Heart, Swords, Shield, Wand2, ShieldAlert, Zap } from 'lucide-react';
-import StatsRadarChart from '../shared/StatsRadarChart';
+import StatsRadarChart from '../global/StatsRadarChart';
 import { TYPE_CONFIG } from '../global/TypeBadge';
-import infoStyles from './InfoTabFull.module.css';
+import infoStyles from '../../styles/components/register/InfoTabFull.module.css';
 
 const SectionTitle = ({ children, isFirst }) => (
   <div className={`${isFirst ? '' : 'mt-24'} mb-14 border-b-2 border-gray-100 dark:border-gray-800 pb-4`}>
@@ -58,7 +58,6 @@ function VariationsTabFull({ species, onHeroDataChange, isActive, onNavigateToPo
 
   const varieties = species?.varieties || [];
 
-  // Obtener IDs y construir sprites básicos (Memoizado para evitar render loops infinitos)
   const items = useMemo(() => {
     return varieties.map(v => {
       const id = v.pokemon.url.split('/').filter(Boolean).pop();
@@ -71,9 +70,8 @@ function VariationsTabFull({ species, onHeroDataChange, isActive, onNavigateToPo
     });
   }, [varieties]);
 
-  // Efecto para precargar los detalles del Pokémon activo en la selección (para mostrar stats)
   useEffect(() => {
-    // Si no está activo o no hay variaciones (sólo la default), no hacemos nada
+    
     if (!isActive || items.length <= 1) return;
 
     const currentItem = items[activeIndex];
@@ -101,9 +99,8 @@ function VariationsTabFull({ species, onHeroDataChange, isActive, onNavigateToPo
     }
   }, [activeIndex, isActive, items, onHeroDataChange]);
 
-  // Loop automático similar al de evolución
   useEffect(() => {
-    // Si no está activo o no hay variaciones (sólo la default), no metemos animación ni intervalo
+    
     if (!isActive || items.length <= 1) return;
 
     const currentIdx = items.findIndex(s => s.name.toLowerCase() === pokemonName.toLowerCase());
@@ -112,11 +109,10 @@ function VariationsTabFull({ species, onHeroDataChange, isActive, onNavigateToPo
 
     let startTimeout;
 
-    // Leer bandera del cache global (sobrevive a desmontajes por cambio de ruta)
     const justNavigated = getCache('just_navigated_variations');
 
     if (justNavigated) {
-      setCache('just_navigated_variations', false); // Consumir bandera
+      setCache('just_navigated_variations', false); 
       startTimeout = setTimeout(() => {
         timerRef.current = setInterval(() => {
           setFading(true);
@@ -125,7 +121,7 @@ function VariationsTabFull({ species, onHeroDataChange, isActive, onNavigateToPo
             setFading(false);
           }, 350);
         }, 2500);
-      }, 10000); // Espera 10 segundos tras navegación
+      }, 10000); 
     } else {
       timerRef.current = setInterval(() => {
         setFading(true);
@@ -144,8 +140,7 @@ function VariationsTabFull({ species, onHeroDataChange, isActive, onNavigateToPo
 
   function handleItemClick(index) {
     clearInterval(timerRef.current);
-    
-    // Registrar bandera de navegación en caché global
+
     setCache('just_navigated_variations', true);
 
     const item = items[index];
@@ -155,7 +150,7 @@ function VariationsTabFull({ species, onHeroDataChange, isActive, onNavigateToPo
     if (cached && onNavigateToPokemon) {
       onNavigateToPokemon(cached);
     } else {
-      // Si no está en caché, cargamos y navegamos
+      
       fetch(`https://pokeapi.co/api/v2/pokemon/${item.id}/`)
         .then(res => res.json())
         .then(data => {
@@ -228,7 +223,7 @@ function VariationsTabFull({ species, onHeroDataChange, isActive, onNavigateToPo
                   className={`w-20 h-20 object-contain transition-opacity duration-300 ${fading && isCurrent ? 'opacity-0' : 'opacity-100'}`}
                   loading="lazy"
                   onError={(e) => {
-                    // Fallback a sprite común si falla official artwork
+                    
                     e.target.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${item.id}.png`;
                   }}
                 />
@@ -240,7 +235,7 @@ function VariationsTabFull({ species, onHeroDataChange, isActive, onNavigateToPo
           })}
         </div>
 
-        {/* Panel de Estadísticas Dinámico */}
+        {}
         {currentStats && activeDetail && (
           <div className="mt-20 pt-8 border-t border-gray-100 dark:border-gray-800">
             <h4 className="text-[11px] font-extrabold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-10 text-center">

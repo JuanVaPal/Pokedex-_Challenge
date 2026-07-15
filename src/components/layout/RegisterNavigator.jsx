@@ -1,4 +1,4 @@
-import styles from './RegisterNavigator.module.css';
+import styles from '../../styles/components/layout/RegisterNavigator.module.css';
 
 /**
  * RegisterNavigator — Controles para navegar entre registros.

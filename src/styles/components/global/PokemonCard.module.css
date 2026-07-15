@@ -1,11 +1,12 @@
 .card {
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3), 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
 .imageContainer {
@@ -19,19 +20,19 @@
 
 .spriteBase {
   opacity: 1;
-  transform: scale(1);
+  transform: scale(1.2);
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.1));
 }
 
 .spriteHover {
   opacity: 0;
-  transform: scale(0.8) translateY(20px);
+  transform: scale(1) translateY(20px);
   filter: drop-shadow(0 15px 25px rgba(233, 196, 106, 0.5));
 }
 
 .card:hover .spriteBase {
   opacity: 0;
-  transform: scale(0.9) translateY(-10px);
+  transform: scale(1.1) translateY(-10px);
 }
 
 .card:hover .spriteHover {
@@ -60,24 +61,21 @@
 
 .infoGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
   margin-top: 0.5rem;
-  margin-bottom: 0.5rem; /* Reducido de 1.25rem */
+  margin-bottom: 0.5rem;
 }
 
-.infoCol {
+.infoBox {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  padding: 0.4rem 0.2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 0.2rem 0.5rem;
-}
-
-.infoColFull {
-  grid-column: span 2;
-  width: 70%;
-  margin: 0 auto;
 }
 
 .infoLabel {

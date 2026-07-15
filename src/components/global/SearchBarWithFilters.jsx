@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import useClickOutside from '../../hooks/useClickOutside';
-import styles from './SearchBarWithFilters.module.css';
+import styles from '../../styles/components/global/SearchBarWithFilters.module.css';
 
 /**
  * SearchBarWithFilters — Barra de búsqueda avanzada con soporte para etiquetas (chips) de filtros
@@ -33,7 +33,6 @@ function SearchBarWithFilters({
 
   return (
     <div className={styles.wrapper} ref={containerRef} style={{ position: 'relative' }}>
-      {/* Botón de Filtros (solo visible si hay filterCategories) */}
       {hasFilters && (
         <button 
           className={styles.btn} 
@@ -41,16 +40,13 @@ function SearchBarWithFilters({
           aria-label="Abrir filtros"
           title="Filtros"
         >
-          {/* Ícono de embudo (SVG simple) */}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
             <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
           </svg>
         </button>
       )}
 
-      {/* Contenedor de Búsqueda y Chips */}
       <div className={styles.inputContainer}>
-        {/* Chips de filtros activos */}
         {activeFilters.map(filter => (
           <span 
             key={filter.id} 
@@ -68,7 +64,6 @@ function SearchBarWithFilters({
           </span>
         ))}
 
-        {/* Input de texto real */}
         <input
           type="text"
           className={styles.input}
@@ -82,7 +77,6 @@ function SearchBarWithFilters({
           }}
         />
 
-        {/* Lupa (botón buscar) */}
         <div 
           className={styles.icon} 
           onClick={() => onSearchSubmit && onSearchSubmit(searchValue)}
@@ -96,7 +90,6 @@ function SearchBarWithFilters({
         </div>
       </div>
 
-      {/* Dropdown de filtros estructurado en columnas */}
       {hasFilters && showFilters && (
         <div className={styles.typeFilterDropdown}>
           {filterCategories.map(category => (

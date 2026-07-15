@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './AvatarCard.module.css';
+import styles from '../../styles/components/global/AvatarCard.module.css';
 
 /**
  * Componente global de AvatarCard

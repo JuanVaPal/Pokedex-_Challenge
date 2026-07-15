@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 
-import styles from './Modal.module.css';
+import styles from '../../styles/components/modals/Modal.module.css';
 
 /**
  * Modal — Componente base para renderizar modales usando React Portals.

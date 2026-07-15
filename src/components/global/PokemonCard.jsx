@@ -1,7 +1,7 @@
-import TypeBadge, { TYPE_CONFIG } from './global/TypeBadge';
+import TypeBadge, { TYPE_CONFIG } from './TypeBadge';
 import { Weight, Ruler, Sparkles } from 'lucide-react';
-import styles from './PokemonCard.module.css';
-import pokeballImg from '../assets/Logo_pokemon.png';
+import styles from '../../styles/components/global/PokemonCard.module.css';
+import pokeballImg from '../../assets/Logo_pokemon.png';
 
 /**
  * PokemonCard — tarjeta visual refactorizada con el diseño "E-commerce" de Flowbite.
@@ -41,7 +41,7 @@ function PokemonCard({ pokemon, onSelectModal, onSelectFull }) {
         background: `linear-gradient(135deg, ${typeColor} 0%, ${typeColor}cc 100%)`
       }}
     >
-      {/* Pokeball watermark logo */}
+      {}
       <div className={styles.pokeballWatermark}>
         <img 
           src={pokeballImg} 
@@ -50,11 +50,11 @@ function PokemonCard({ pokemon, onSelectModal, onSelectFull }) {
         />
       </div>
 
-      {/* Contenedor de Imagen */}
+      {}
       <div className={`h-40 w-full relative flex items-center justify-center overflow-visible z-10 ${styles.imageContainer}`}>
-        {/* ID posicionado arriba a la izquierda, por debajo del z-index de la imagen */}
+        {}
         <span 
-          className="absolute left-0 z-0 text-4xl font-black tracking-tighter select-none opacity-90"
+          className="absolute left-[1.75rem] z-0 text-4xl font-black tracking-tighter select-none opacity-90"
           style={{ color: '#ffd700', top: '-1rem' }}
         >
           #{dexNumber}
@@ -82,7 +82,7 @@ function PokemonCard({ pokemon, onSelectModal, onSelectFull }) {
         )}
       </div>
 
-      {/* Título + Badges Centrados */}
+      {}
       <div className="pt-2 flex flex-col items-center text-center gap-2 mb-4 z-10">
         <h3 className="text-2xl font-black leading-tight text-white tracking-tight">
           {name}
@@ -94,34 +94,34 @@ function PokemonCard({ pokemon, onSelectModal, onSelectFull }) {
         </div>
       </div>
 
-      {/* Zona de Información Básica en Grid */}
+      {}
       <div className={`${styles.infoGrid} z-10`}>
-        <div className={styles.infoCol}>
+        <div className={styles.infoBox}>
           <div className="flex items-center gap-1 mb-1 justify-center text-slate-800">
-            <Weight size={13} />
+            <Weight size={11} />
             <span className={styles.infoLabel}>Peso</span>
           </div>
           <span className={styles.infoValue}>{weight} kg</span>
         </div>
 
-        <div className={styles.infoCol}>
+        <div className={styles.infoBox}>
           <div className="flex items-center gap-1 mb-1 justify-center text-slate-800">
-            <Ruler size={13} />
+            <Ruler size={11} />
             <span className={styles.infoLabel}>Altura</span>
           </div>
           <span className={styles.infoValue}>{height} m</span>
         </div>
 
-        <div className={`${styles.infoCol} ${styles.infoColFull}`}>
+        <div className={styles.infoBox}>
           <div className="flex items-center gap-1 mb-1 justify-center text-slate-800">
-            <Sparkles size={13} />
+            <Sparkles size={11} />
             <span className={styles.infoLabel}>Exp. Base</span>
           </div>
           <span className={styles.infoValue}>{exp}</span>
         </div>
       </div>
 
-      {/* Sección de Botones con fila y margen */}
+      {}
       <div className={`${styles.buttonRow} z-10 mt-auto`}>
         <button
           onClick={(e) => {

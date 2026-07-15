@@ -6,12 +6,12 @@ import LoreTab from '../register/LoreTab';
 import CombatTab from '../register/CombatTab';
 import BreedingTab from '../register/BreedingTab';
 import VariationsTab from '../register/VariationsTab';
-import usePokemonRegister from '../../hooks/usePokemonRegister';
+import usePokemonRegister from '../../features/register/usePokemonRegister';
 import useClickOutside from '../../hooks/useClickOutside';
 import TypeBadge from '../global/TypeBadge';
 import AvatarCard from '../global/AvatarCard';
-import styles from './PokemonSheet.module.css';
-import tabStyles from './Tabs.module.css';
+import styles from '../../styles/components/modals/PokemonSheet.module.css';
+import tabStyles from '../../styles/components/global/Tabs.module.css';
 
 const MAIN_TABS = [
   { id: 'info',      label: 'Información' },
@@ -90,7 +90,6 @@ function PokemonSheet({ pokemon, onClose }) {
 
   return (
     <div className={styles.cardContainer}>
-      {/* ── Hero: sprite 3D flotante (Sobresale de la tarjeta) ── */}
       <div className={styles.heroLayer}>
         <div className={styles.pokemonHeroGlow} />
         {heroSprite ? (
@@ -107,24 +106,25 @@ function PokemonSheet({ pokemon, onClose }) {
         )}
       </div>
 
-      {/* ── Tarjeta Estilo Clash Royale ─────────────────────────── */}
       <main className={styles.registerSheet}>
-        {/* Botón de cerrar integrado en la esquina superior derecha */}
         {onClose && (
           <button className={styles.closeBtn} onClick={onClose} aria-label="Cerrar">
             <X size={20} strokeWidth={3} />
           </button>
         )}
 
-        {/* Cabecera de la carta */}
         <header className={styles.sheetHeader}>
-          {/* Avatar Cuadrado Izquierdo con ID por fuera */}
           <AvatarCard id={displayPokemon?.id} />
           
-          {/* Nombre, Nivel y Badges */}
           <div className={styles.headerInfo}>
             <h2 className={styles.sheetName}>{displayName}</h2>
-            <span className={styles.sheetLevel}>Nivel 15</span>
+            <span className={styles.sheetLevel}>
+              {(() => {
+                const step = evolutionSteps?.find(s => s.name.toLowerCase() === displayPokemon?.name?.toLowerCase());
+                const minLvl = step?.evolutionDetails?.[0]?.min_level;
+                return minLvl ? `Nivel ${minLvl}` : 'Nivel 1';
+              })()}
+            </span>
             <div className="flex gap-2 flex-wrap mt-1">
               {displayPokemon?.types?.map(({ type }) => (
                 <TypeBadge key={type.name} typeName={type.name} small />
@@ -133,7 +133,6 @@ function PokemonSheet({ pokemon, onClose }) {
           </div>
         </header>
 
-        {/* Tabs de Navegación con Menú Desplegable "Más" */}
         <nav className={tabStyles.tabs} role="tablist" aria-label="Secciones de la ficha">
           {MAIN_TABS.map((tab) => (
             <button
@@ -148,7 +147,6 @@ function PokemonSheet({ pokemon, onClose }) {
             </button>
           ))}
 
-          {/* Menú Desplegable "Más" para los tabs restantes */}
           <div className={tabStyles.moreDropdownContainer} ref={dropdownRef}>
             <button
               type="button"
@@ -177,7 +175,6 @@ function PokemonSheet({ pokemon, onClose }) {
           </div>
         </nav>
 
-        {/* Contenido del tab */}
         <div className={styles.tabContent}>
           {loading && (
             <div className="state-center" role="status">
