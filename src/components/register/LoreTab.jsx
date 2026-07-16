@@ -1,21 +1,67 @@
 import { useState } from 'react';
+import { Heart, Globe, Compass, Shield, Sun, Disc, Star, Circle, Languages } from 'lucide-react';
+import '../../styles/components/register/LoreTab.module.css';
 
-/**
- * LoreTab — Tab "Lore" de la ficha técnica.
- * Muestra la descripción Pokédex (flavor text), taxonomía y datos de crianza.
- *
- * @param {{ species: Object | null }} props
- */
+const SectionTitle = ({ children, isFirst }) => (
+  <div className={`${isFirst ? '' : 'mt-24'} mb-14 border-b-2 border-gray-100 dark:border-gray-800 pb-4`}>
+    <h3 className="text-gray-800 dark:text-gray-200 font-extrabold text-[15px] tracking-widest uppercase">
+      {children}
+    </h3>
+  </div>
+);
+
+const LANG_CONFIG = {
+  es: { color: '#ef4444', label: 'ES' },
+  en: { color: '#3b82f6', label: 'EN' },
+  fr: { icon: Compass, color: '#6366f1', label: 'FR' },
+  de: { icon: Shield,  color: '#eab308', label: 'DE' },
+  it: { icon: Sun,     color: '#22c55e', label: 'IT' },
+  ja: { icon: Disc,    color: '#f43f5e', label: 'JA' },
+  zh: { icon: Star,    color: '#f97316', label: 'ZH' },
+  ko: { icon: Circle,  color: '#a855f7', label: 'KO' }
+};
+
+const VERSION_COVERS = {
+  'red': { id: 6, name: 'Rojo' },
+  'blue': { id: 9, name: 'Azul' },
+  'yellow': { id: 25, name: 'Amarillo' },
+  'gold': { id: 250, name: 'Oro' },
+  'silver': { id: 249, name: 'Plata' },
+  'crystal': { id: 245, name: 'Cristal' },
+  'ruby': { id: 383, name: 'Rubí' },
+  'sapphire': { id: 382, name: 'Zafiro' },
+  'emerald': { id: 384, name: 'Esmeralda' },
+  'firered': { id: 6, name: 'Rojo Fuego' },
+  'leafgreen': { id: 3, name: 'Verde Hoja' },
+  'diamond': { id: 483, name: 'Diamante' },
+  'pearl': { id: 484, name: 'Perla' },
+  'platinum': { id: 487, name: 'Platino' },
+  'heartgold': { id: 250, name: 'Oro HeartGold' },
+  'soulsilver': { id: 249, name: 'Plata SoulSilver' },
+  'black': { id: 643, name: 'Negro' },
+  'white': { id: 644, name: 'Blanco' },
+  'black-2': { id: 646, name: 'Negro 2' },
+  'white-2': { id: 646, name: 'Blanco 2' },
+  'x': { id: 716, name: 'X' },
+  'y': { id: 717, name: 'Y' },
+  'omega-ruby': { id: 383, name: 'Rubí Omega' },
+  'alpha-sapphire': { id: 382, name: 'Zafiro Alfa' },
+  'sun': { id: 791, name: 'Sol' },
+  'moon': { id: 792, name: 'Luna' },
+  'ultra-sun': { id: 800, name: 'Ultra Sol' },
+  'ultra-moon': { id: 800, name: 'Ultra Luna' },
+  'lets-go-pikachu': { id: 25, name: 'Let\'s Go Pikachu' },
+  'lets-go-eevee': { id: 133, name: 'Let\'s Go Eevee' },
+  'sword': { id: 888, name: 'Espada' },
+  'shield': { id: 889, name: 'Escudo' },
+  'scarlet': { id: 1007, name: 'Escarlata' },
+  'violet': { id: 1008, name: 'Púrpura' }
+};
+
 function LoreTab({ species }) {
   const [selectedVersion, setSelectedVersion] = useState(null);
 
-  if (!species) {
-    return (
-      <div className="lore-tab lore-tab--empty">
-        <p>Cargando datos de lore…</p>
-      </div>
-    );
-  }
+  if (!species) return null;
 
   const flavorEntries = (species.flavor_text_entries ?? [])
     .filter((e) => e.language.name === 'es' || e.language.name === 'en')
@@ -27,140 +73,119 @@ function LoreTab({ species }) {
       }
       return acc;
     }, [])
-    .reverse(); 
+    .reverse();
 
   const activeEntry = selectedVersion
     ? flavorEntries.find((e) => e.version === selectedVersion)
     : flavorEntries[0];
 
-  const genderRatio = species.gender_rate;
-  let genderText = '—';
-  if (genderRatio === -1) genderText = 'Sin género';
-  else if (genderRatio === 0) genderText = '100% ♂';
-  else if (genderRatio === 8) genderText = '100% ♀';
-  else {
-    const female = (genderRatio / 8) * 100;
-    genderText   = `♂ ${100 - female}% / ♀ ${female}%`;
-  }
-
-  const eggGroups = (species.egg_groups ?? [])
-    .map((g) => g.name.replace(/-/g, ' '))
-    .join(', ');
-
-  const growthRate  = species.growth_rate?.name?.replace(/-/g, ' ') ?? '—';
-  const captureRate = species.capture_rate ?? '—';
-  const happiness   = species.base_happiness ?? '—';
-  const hatchSteps  = species.hatch_counter != null
-    ? `${species.hatch_counter * 255} pasos`
-    : '—';
-
-  const isLegendary = species.is_legendary;
-  const isMythical  = species.is_mythical;
-  const isBaby      = species.is_baby;
-
   return (
-    <div className="lore-tab">
+    <div className="animate-fadeIn pb-8">
+      
+      <SectionTitle isFirst>Bitácora de Descubrimientos</SectionTitle>
+
+      <p className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-8 max-w-3xl">
+        A lo largo de las distintas regiones y generaciones, los investigadores han documentado diferentes comportamientos y características sobre esta especie. Selecciona un juego para leer su registro.
+      </p>
 
       {}
-      {flavorEntries.length > 0 && (
-        <section className="register-section">
-          <h3 className="register-section__title">Descripción Pokédex (Por Versión de Juego)</h3>
-          <p style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginBottom: '1rem', marginTop: '-0.5rem' }}>
-            Selecciona la edición del juego para leer el registro correspondiente.
-          </p>
-
-          <div className="version-selector">
-            {flavorEntries.slice(0, 8).map((entry) => {
-              
-              const formattedVersion = entry.version
-                .split('-')
-                .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-                .join(' ');
-                
-              return (
-                <button
-                  key={entry.version}
-                  className={`version-btn ${activeEntry?.version === entry.version ? 'version-btn--active' : ''}`}
-                  onClick={() => setSelectedVersion(entry.version)}
-                >
-                  {formattedVersion}
-                </button>
-              );
-            })}
+      {activeEntry && (
+        <div className="bg-gradient-to-br from-yellow-50/50 to-amber-50/20 dark:from-gray-800/40 dark:to-gray-900/10 p-8 md:p-12 rounded-3xl border-2 border-amber-100/50 dark:border-gray-800/80 shadow-md relative overflow-hidden group mb-10">
+          {}
+          <span className="absolute top-2 left-6 text-8xl font-serif text-amber-200/40 dark:text-gray-700/30 select-none z-0">
+            “
+          </span>
+          <span className="absolute bottom-2 right-6 text-8xl font-serif text-amber-200/40 dark:text-gray-700/30 select-none z-0">
+            ”
+          </span>
+          <div className="relative z-10 text-center max-w-2xl mx-auto">
+            <p className="text-lg md:text-xl font-medium leading-relaxed text-gray-800 dark:text-gray-200 italic font-serif mb-6 px-4">
+              {activeEntry.text}
+            </p>
+            <div className="flex items-center justify-center gap-3">
+              <div className="w-6 h-px bg-amber-200 dark:bg-gray-600"></div>
+              <p className="text-[10px] font-extrabold tracking-widest text-amber-600/80 dark:text-amber-400/80 uppercase">
+                Registro Histórico — Pokémon {VERSION_COVERS[activeEntry.version]?.name || activeEntry.version.replace(/-/g, ' ')} {activeEntry.lang === 'en' && '(EN)'}
+              </p>
+              <div className="w-6 h-px bg-amber-200 dark:bg-gray-600"></div>
+            </div>
           </div>
-
-          {activeEntry && (
-            <blockquote className="flavor-text">
-              <p>"{activeEntry.text}"</p>
-              <footer>
-                — <cite>Pokémon {activeEntry.version.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}</cite>
-                {activeEntry.lang === 'en' && <span className="flavor-text__lang"> (EN)</span>}
-              </footer>
-            </blockquote>
-          )}
-        </section>
+        </div>
       )}
 
       {}
-      <section className="register-section">
-        <h3 className="register-section__title">Taxonomía</h3>
-        <div className="lore-grid">
-          <div className="lore-item">
-            <span className="lore-item__label">Color</span>
-            <span className="lore-item__value">{species.color?.name ?? '—'}</span>
-          </div>
-          <div className="lore-item">
-            <span className="lore-item__label">Forma</span>
-            <span className="lore-item__value">{species.shape?.name ?? '—'}</span>
-          </div>
-          <div className="lore-item">
-            <span className="lore-item__label">Hábitat</span>
-            <span className="lore-item__value">{species.habitat?.name ?? '—'}</span>
-          </div>
-          <div className="lore-item">
-            <span className="lore-item__label">Generación</span>
-            <span className="lore-item__value">{species.generation?.name?.replace('generation-', '').toUpperCase() ?? '—'}</span>
-          </div>
-        </div>
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mb-10">
+        {flavorEntries.slice(0, 16).map((entry) => {
+          const cover = VERSION_COVERS[entry.version] || { id: 25, name: entry.version.replace(/-/g, ' ') };
+          const imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${cover.id}.png`;
+          const gifUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/${cover.id}.gif`;
+          const isActive = activeEntry?.version === entry.version;
 
-        {}
-        <div className="flags-row">
-          {isLegendary && <span className="flag flag--legendary">⭐ Legendario</span>}
-          {isMythical  && <span className="flag flag--mythical">✨ Mítico</span>}
-          {isBaby      && <span className="flag flag--baby">🍼 Bebé</span>}
-        </div>
-      </section>
+          const availableLangs = (species.flavor_text_entries ?? [])
+            .filter(e => e.version.name === entry.version && (e.language.name === 'es' || e.language.name === 'en'))
+            .map(e => e.language.name)
+            .filter((value, idx, self) => self.indexOf(value) === idx); 
+          
+          return (
+            <button
+              key={entry.version}
+              onClick={() => setSelectedVersion(entry.version)}
+              className={`relative overflow-hidden p-4 rounded-2xl border-2 flex flex-col items-center justify-center transition-all duration-300 group shadow-sm h-40 ${
+                isActive 
+                  ? 'bg-gray-100 dark:bg-gray-800 border-gray-800 dark:border-gray-100 scale-105 ring-4 ring-gray-200 dark:ring-gray-700' 
+                  : 'bg-white dark:bg-gray-900 border-gray-100 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700 hover:shadow-md'
+              }`}
+            >
+              {}
+              <div className="absolute top-0 left-0 right-0 h-6 bg-gray-100/90 dark:bg-gray-800/90 border-b border-gray-200 dark:border-gray-700 flex items-center justify-center gap-1.5 transition-transform duration-300 transform -translate-y-full group-hover:translate-y-0 z-20">
+                {availableLangs.map(lang => {
+                  const cfg = LANG_CONFIG[lang] || { color: '#9ca3af', label: lang.toUpperCase() };
+                  
+                  return (
+                    <span key={lang} title={cfg.label} className="flex items-center justify-center px-1">
+                      <span className="text-[10px] font-black tracking-widest leading-none" style={{ color: cfg.color }}>
+                        {cfg.label}
+                      </span>
+                    </span>
+                  );
+                })}
+              </div>
 
-      {}
-      <section className="register-section">
-        <h3 className="register-section__title">Crianza</h3>
-        <div className="lore-grid">
-          <div className="lore-item">
-            <span className="lore-item__label">Grupos de huevo</span>
-            <span className="lore-item__value">{eggGroups || '—'}</span>
-          </div>
-          <div className="lore-item">
-            <span className="lore-item__label">Género</span>
-            <span className="lore-item__value">{genderText}</span>
-          </div>
-          <div className="lore-item">
-            <span className="lore-item__label">Eclosión</span>
-            <span className="lore-item__value">{hatchSteps}</span>
-          </div>
-          <div className="lore-item">
-            <span className="lore-item__label">Curva EXP</span>
-            <span className="lore-item__value">{growthRate}</span>
-          </div>
-          <div className="lore-item">
-            <span className="lore-item__label">Tasa de captura</span>
-            <span className="lore-item__value">{captureRate}</span>
-          </div>
-          <div className="lore-item">
-            <span className="lore-item__label">Felicidad base</span>
-            <span className="lore-item__value">{happiness}</span>
-          </div>
-        </div>
-      </section>
+              {}
+              <div className="w-20 h-20 mb-2 flex items-center justify-center relative">
+                <img 
+                  src={imgUrl} 
+                  alt={cover.name} 
+                  className={`w-full h-full object-contain absolute transition-opacity duration-300 ${
+                    isActive ? 'opacity-0 scale-110' : 'opacity-100 group-hover:opacity-0 scale-100 filter grayscale opacity-60'
+                  }`}
+                  loading="lazy"
+                />
+                <img 
+                  src={gifUrl} 
+                  alt={`${cover.name} animado`} 
+                  className={`w-full h-full object-contain absolute transition-opacity duration-300 ${
+                    isActive ? 'opacity-100 scale-110' : 'opacity-0 group-hover:opacity-100 scale-100'
+                  }`}
+                  loading="lazy"
+                  onError={(e) => {
+                    e.target.src = imgUrl; 
+                  }}
+                />
+              </div>
+              
+              {}
+              <span className={`text-[10px] font-black uppercase tracking-wider text-center line-clamp-2 mt-auto z-10 ${
+                isActive 
+                  ? 'text-gray-900 dark:text-white font-extrabold' 
+                  : 'text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-300'
+              }`}>
+                Pokémon {cover.name}
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
     </div>
   );

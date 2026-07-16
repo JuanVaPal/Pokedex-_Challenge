@@ -121,7 +121,7 @@ function InfoTabFull({ pokemon, species }) {
 
         <div className="flex flex-col xl:flex-row items-center gap-12 mt-12 pb-4">
           {}
-          <div className="flex-1 w-full flex flex-col justify-center max-w-sm space-y-7">
+          <div className="flex-1 w-full flex flex-col justify-center max-w-sm space-y-6">
             <StatBar icon={Heart} label="Puntos de vida" value={statsData.hp} color="#ef4444" />
             <StatBar icon={Swords} label="Ataque" value={statsData.attack} color="#f97316" />
             <StatBar icon={Shield} label="Defensa" value={statsData.defense} color="#eab308" />

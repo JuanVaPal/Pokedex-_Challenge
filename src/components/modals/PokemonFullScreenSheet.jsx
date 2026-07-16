@@ -1,10 +1,10 @@
 import { useState, useCallback, useEffect } from 'react';
 import InfoTabFull from '../register/InfoTabFull';
-import EvolutionTabFull from '../register/EvolutionTabFull';
-import LoreTabFull from '../register/LoreTabFull';
-import CombatTabFull from '../register/CombatTabFull';
-import BreedingTabFull from '../register/BreedingTab';
-import VariationsTabFull from '../register/VariationsTabFull';
+import EvolutionTab from '../register/EvolutionTab';
+import LoreTab from '../register/LoreTab';
+import CombatTab from '../register/CombatTab';
+import BreedingTab from '../register/BreedingTab';
+import VariationsTab from '../register/VariationsTab';
 import usePokemonRegister from '../../features/register/usePokemonRegister';
 import { TYPE_CONFIG } from '../global/TypeBadge';
 import tabStyles from '../../styles/components/global/Tabs.module.css';
@@ -156,10 +156,10 @@ function PokemonFullScreenSheet({ pokemon, onNavigateToPokemon }) {
                 <InfoTabFull pokemon={pokemon} species={species} />
               </div>
               <div hidden={activeTab !== 'combat'}>
-                <CombatTabFull pokemon={pokemon} />
+                <CombatTab pokemon={pokemon} />
               </div>
               <div hidden={activeTab !== 'evolution'}>
-                <EvolutionTabFull
+                <EvolutionTab
                   evolutionSteps={evolutionSteps}
                   onHeroDataChange={handleHeroDataChange}
                   isActive={activeTab === 'evolution'}
@@ -168,7 +168,7 @@ function PokemonFullScreenSheet({ pokemon, onNavigateToPokemon }) {
                 />
               </div>
               <div hidden={activeTab !== 'variations'}>
-                <VariationsTabFull
+                <VariationsTab
                   species={species}
                   onHeroDataChange={handleHeroDataChange}
                   isActive={activeTab === 'variations'}
@@ -177,10 +177,10 @@ function PokemonFullScreenSheet({ pokemon, onNavigateToPokemon }) {
                 />
               </div>
               <div hidden={activeTab !== 'lore'}>
-                <LoreTabFull species={species} pokemon={pokemon} />
+                <LoreTab species={species} pokemon={pokemon} />
               </div>
               <div hidden={activeTab !== 'breeding'}>
-                <BreedingTabFull species={species} pokemon={displayPokemon} />
+                <BreedingTab species={species} pokemon={displayPokemon} />
               </div>
             </div>
           )}

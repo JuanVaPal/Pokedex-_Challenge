@@ -1,5 +1,6 @@
 /* ── Ajuste del espacio entre RadialChart y Morfología ── */
-:global(.animate-fadeIn) > div:global(.mb-12) {
+:global(.animate-fadeIn)>div:global(.mb-12) {
+  margin-top: 1rem !important;
   margin-bottom: 2rem !important;
 }
 

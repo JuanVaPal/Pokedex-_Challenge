@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { X } from 'lucide-react';
 import InfoTab from '../register/InfoTab';
 import EvolutionTab from '../register/EvolutionTab';
-import LoreTabFull from '../register/LoreTabFull';
+import LoreTab from '../register/LoreTab';
 import CombatTab from '../register/CombatTab';
 import BreedingTab from '../register/BreedingTab';
 import VariationsTab from '../register/VariationsTab';
@@ -198,10 +198,10 @@ function PokemonSheet({ pokemon, onClose }) {
               <div hidden={activeTab !== 'info'}>
                 <InfoTab pokemon={pokemon} species={species} />
               </div>
-              <div hidden={activeTab !== 'combat'}>
-                <CombatTab pokemon={pokemon} />
+              <div hidden={activeTab !== 'combat'} className="px-2">
+                <CombatTab pokemon={pokemon} isModal={true} />
               </div>
-              <div hidden={activeTab !== 'evolution'}>
+              <div hidden={activeTab !== 'evolution'} className="px-2">
                 <EvolutionTab
                   evolutionSteps={evolutionSteps}
                   onHeroDataChange={handleHeroDataChange}
@@ -209,7 +209,7 @@ function PokemonSheet({ pokemon, onClose }) {
                   pokemonName={displayPokemon?.name}
                 />
               </div>
-              <div hidden={activeTab !== 'variations'}>
+              <div hidden={activeTab !== 'variations'} className="px-2">
                 <VariationsTab
                   species={species}
                   onHeroDataChange={handleHeroDataChange}
@@ -218,7 +218,7 @@ function PokemonSheet({ pokemon, onClose }) {
                 />
               </div>
               <div hidden={activeTab !== 'lore'}>
-                <LoreTabFull species={species} />
+                <LoreTab species={species} />
               </div>
               <div hidden={activeTab !== 'breeding'}>
                 <BreedingTab species={species} pokemon={displayPokemon} />

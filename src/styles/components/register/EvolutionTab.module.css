@@ -1,102 +1,17 @@
-.evolutionTab {
-  padding-top: 0.5rem;
+.statBarHeader {
+  margin-bottom: 1rem;
 }
 
-.evolutionTabEmpty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 160px;
-  color: var(--color-text-muted);
+/* ── Evolución: Quitar línea divisoria superior de Estadísticas Base y reducir espacio ── */
+:global(.animate-fadeIn) :global(.mt-20) {
+  margin-top: 3rem !important;
+  padding-top: 0 !important;
+  border-top: none !important;
 }
 
-.evolutionTabHint {
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-  text-align: center;
-  margin-bottom: 1.5rem;
-}
-
-.evolutionChain {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.evolutionChainGroup {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.evoArrow {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-}
-
-.evoArrowIcon {
-  font-size: 1.5rem;
-  color: var(--color-text-muted);
-}
-
-.evoArrowCondition {
-  font-size: 0.65rem;
-  color: var(--color-accent);
-  font-weight: 700;
-  text-transform: capitalize;
-  max-width: 80px;
-  text-align: center;
-}
-
-.evoStep {
-  background: var(--color-surface-2);
-  border: 2px solid var(--color-border);
-  border-radius: 14px;
-  padding: 0.75rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-  cursor: pointer;
-  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
-  min-width: 100px;
-  font-family: var(--font-main);
-}
-
-.evoStep:hover {
-  border-color: var(--color-accent);
-  transform: translateY(-4px);
-}
-
-.evoStepActive {
-  border-color: var(--color-accent);
-  box-shadow: 0 0 18px var(--color-accent-glow);
-}
-
-.evoStepSprite {
-  width: 80px;
-  height: 80px;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
-}
-
-.evoStepNoSprite {
-  width: 80px;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.5rem;
-  opacity: 0.3;
-}
-
-.evoStepName {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--color-text);
-  text-align: center;
+/* ── Color rojo para las condiciones/niveles de evolución ── */
+:global(.animate-fadeIn) :global(.px-2)>span:last-child {
+  color: #dc2626 !important;
+  /* Rojo oscuro para buen contraste */
+  font-weight: 800 !important;
 }
