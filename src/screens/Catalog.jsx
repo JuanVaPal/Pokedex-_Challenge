@@ -142,7 +142,7 @@ function Catalog() {
 
         {/* Grid de Pokémon y Pill Flotante agrupados para limitar el sticky */}
         {showGrid && (
-          <div style={{ paddingBottom: '3rem' }}>
+          <div style={{ paddingBottom: '0.5rem' }}>
             {/* ── Zona 1: Pill flotante sticky ──────────────────────────────────
                 height: 0 + overflow: visible → no ocupa espacio en el layout.
                 position: sticky; top: calc(100vh - 80px) → queda siempre 80px

@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 1.5rem;
-  height: 56px;
+  height: 72px;
   background: rgba(15, 15, 26, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -24,7 +24,7 @@
 }
 
 .topbarLogoImage {
-  height: 28px;
+  height: 40px;
   width: auto;
   object-fit: contain;
   opacity: 0.9;
@@ -33,7 +33,7 @@
 
 .topbarTitle {
   font-family: 'Righteous', cursive;
-  font-size: 1.6rem;
+  font-size: 2.2rem;
   font-weight: normal;
   letter-spacing: 0.02em;
   background: linear-gradient(135deg, #e63946 0%, #ff8fa3 60%, #ffffff 100%);

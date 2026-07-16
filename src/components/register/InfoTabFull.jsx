@@ -1,6 +1,7 @@
 import { Droplet, Heart, Swords, Shield, Wand2, ShieldAlert, Zap } from 'lucide-react';
 import TypeBadge, { TYPE_CONFIG } from '../global/TypeBadge';
 import StatsRadarChart from '../global/StatsRadarChart';
+import fondoHabitat from '../../assets/fondo_habitat.webp';
 import styles from '../../styles/components/register/InfoTabFull.module.css';
 
 const SectionTitle = ({ children, isFirst }) => (
@@ -99,7 +100,7 @@ function InfoTabFull({ pokemon, species }) {
           <div className="relative p-8 rounded-xl overflow-hidden flex flex-col items-center justify-center min-h-[140px] shadow-sm border border-gray-200 dark:border-gray-700">
             <div 
               className="absolute inset-0 z-0 bg-cover bg-center filter blur-[2px] opacity-80"
-              style={{ backgroundImage: `url('https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?auto=format&fit=crop&w=1000&q=80')` }}
+              style={{ backgroundImage: `url(${fondoHabitat})` }}
             />
             <div className="absolute inset-0 bg-black/40 z-10" />
             <div className="relative z-20 text-center">
