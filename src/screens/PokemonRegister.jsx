@@ -49,7 +49,7 @@ function PokemonRegister({ pokemon, pokemonList = [], currentIndex = 0 }) {
         data = await getPokemonDetails(url);
         await setCache(cacheKey, data);
       } catch (err) {
-        console.error('Error fetching pokemon:', err);
+        console.error('Error al obtener el Pokémon:', err);
         return;
       }
     }

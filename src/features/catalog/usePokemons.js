@@ -2,12 +2,12 @@ import { useState, useEffect, useCallback } from 'react';
 import { getPokemonList, getPokemonDetails, getAllPokemonNames, getPokemonByType } from '../../services/Api';
 import { getCache, setCache } from '../../utils/cacheManager';
 
-const LIMIT    = 24;
+const LIMIT = 24;
 const BASE_URL = 'https://pokeapi.co/api/v2';
 
 /**
- * Pre-carga silenciosa de la siguiente página (fire-and-forget).
- * No actualiza ningún estado — solo llena la caché de IndexedDB.
+ * Pre-fetch
+ * 
  *
  * @param {number} nextOffset
  * @param {number} total
@@ -34,26 +34,20 @@ async function prefetchPage(nextOffset, total) {
       }
     });
     await Promise.allSettled(pending);
-  } catch (_) { /* prefetch es best-effort, ignorar errores */ }
+  } catch (_) { /* la precarga es un intento de mejor esfuerzo, ignorar errores */ }
 }
 
 /**
- * Custom hook que gestiona la lista de Pokémon con filosofía cursor-based,
+ * Gestiona la lista de Pokémon con filosofía cursor-based,
  * paginación, prefetch de la siguiente página, y búsqueda/filtrado global.
- *
- * Filosofía cursor-based:
- *  - El estado central es `pageNumber` (el cursor).
- *  - Las URLs next/previous de la API se almacenan como metadata informativa.
- *  - Para saltar a cualquier página se construye la URL con offset derivado.
  */
 function usePokemons({ searchQuery = '', typeFilters = [] } = {}) {
-  const [pokemonList, setPokemonList]   = useState([]);
-  const [loading, setLoading]           = useState(true);
-  const [error, setError]               = useState(null);
-  const [pageNumber, setPageNumber]     = useState(1);
-  const [totalCount, setTotalCount]     = useState(0);
+  const [pokemonList, setPokemonList] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [pageNumber, setPageNumber] = useState(1);
+  const [totalCount, setTotalCount] = useState(0);
 
-  // Resetear a página 1 cuando cambian los filtros o la búsqueda
   useEffect(() => {
     setPageNumber(1);
   }, [searchQuery, typeFilters]);
@@ -63,9 +57,9 @@ function usePokemons({ searchQuery = '', typeFilters = [] } = {}) {
     setError(null);
 
     try {
-      const offset       = (pageNumber - 1) * LIMIT;
+      const offset = (pageNumber - 1) * LIMIT;
       let resultsToFetch = [];
-      let finalTotal     = 0;
+      let finalTotal = 0;
 
       const isSearching = searchQuery.trim() !== '' || typeFilters.length > 0;
 
@@ -74,7 +68,7 @@ function usePokemons({ searchQuery = '', typeFilters = [] } = {}) {
 
         if (typeFilters.length > 0) {
           const typePromises = typeFilters.map(async (t) => {
-            const key    = `pokemon_type_${t.id}`;
+            const key = `pokemon_type_${t.id}`;
             const cached = await getCache(key);
             if (cached) return cached;
             const res = await getPokemonByType(t.id);
@@ -90,8 +84,8 @@ function usePokemons({ searchQuery = '', typeFilters = [] } = {}) {
             baseList = baseList.filter(p => currentTypeSet.has(p.name));
           }
         } else {
-          const key    = `pokemon_all`;
-          let   cached = await getCache(key);
+          const key = `pokemon_all`;
+          let cached = await getCache(key);
           if (!cached) {
             cached = await getAllPokemonNames();
             await setCache(key, cached);
@@ -104,20 +98,20 @@ function usePokemons({ searchQuery = '', typeFilters = [] } = {}) {
           baseList = baseList.filter(p => p.name.includes(lowerQ));
         }
 
-        finalTotal     = baseList.length;
+        finalTotal = baseList.length;
         resultsToFetch = baseList.slice(offset, offset + LIMIT);
 
       } else {
         // — Modo exploración: cursor-based con offset derivado de pageNumber —
         const listCacheKey = `pokemon_list_${LIMIT}_${offset}`;
-        let   listData     = await getCache(listCacheKey);
+        let listData = await getCache(listCacheKey);
 
         if (!listData) {
           listData = await getPokemonList(LIMIT, offset);
           await setCache(listCacheKey, listData);
         }
 
-        finalTotal     = listData.count ?? 0;
+        finalTotal = listData.count ?? 0;
         resultsToFetch = listData.results;
 
         // Prefetch silencioso de la siguiente página
@@ -130,7 +124,7 @@ function usePokemons({ searchQuery = '', typeFilters = [] } = {}) {
       // Cargar detalles con caché primero
       const detailPromises = resultsToFetch.map(async ({ name, url }) => {
         const detailCacheKey = `pokemon_detail_${name}`;
-        const cached         = await getCache(detailCacheKey);
+        const cached = await getCache(detailCacheKey);
         if (cached) return cached;
         const detail = await getPokemonDetails(url);
         await setCache(detailCacheKey, detail);
@@ -153,7 +147,7 @@ function usePokemons({ searchQuery = '', typeFilters = [] } = {}) {
   }, [fetchPage]);
 
   const currentPage = pageNumber;
-  const totalPages  = Math.ceil(totalCount / LIMIT);
+  const totalPages = Math.ceil(totalCount / LIMIT);
 
   /** Avanza una página */
   const nextPage = () => {

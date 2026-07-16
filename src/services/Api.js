@@ -1,9 +1,9 @@
 const BASE_URL = 'https://pokeapi.co/api/v2';
 
 /**
- * Fetches a paginated list of Pokémon (name + url only).
- * @param {number} limit  - Number of results to fetch (default 20)
- * @param {number} offset - Pagination offset (default 0)
+ * Obtiene una lista paginada de Pokémon (solo nombre y URL).
+ * @param {number} limit  
+ * @param {number} offset 
  * @returns {Promise<{ count: number, results: Array<{ name: string, url: string }> }>}
  */
 export async function getPokemonList(limit = 20, offset = 0) {
@@ -13,68 +13,68 @@ export async function getPokemonList(limit = 20, offset = 0) {
     );
 
     if (!response.ok) {
-      throw new Error(`Error fetching Pokémon list: ${response.status} ${response.statusText}`);
+      throw new Error(`Error obteniendo la lista de Pokémon: ${response.status} ${response.statusText}`);
     }
 
     return await response.json();
   } catch (error) {
-    console.error('[getPokemonList]', error);
+    console.error('[getPokemonList] Error:', error);
     throw error;
   }
 }
 
 /**
- * Fetches the full details of a single Pokémon given its endpoint URL.
- * @param {string} url - The full URL to the Pokémon detail resource
- * @returns {Promise<Object>} Parsed Pokémon detail object
+ * Obtiene los detalles completos de un solo Pokémon dada su URL.
+ * @param {string} url 
+ * @returns {Promise<Object>} 
  */
 export async function getPokemonDetails(url) {
   try {
     const response = await fetch(url);
 
     if (!response.ok) {
-      throw new Error(`Error fetching Pokémon details: ${response.status} ${response.statusText}`);
+      throw new Error(`Error obteniendo detalles del Pokémon: ${response.status} ${response.statusText}`);
     }
 
     return await response.json();
   } catch (error) {
-    console.error('[getPokemonDetails]', error);
+    console.error('[getPokemonDetails] Error:', error);
     throw error;
   }
 }
 
 /**
- * Fetches species data for a Pokémon (lore, breeding, evolution chain URL).
- * @param {string} url - Full URL to the pokemon-species resource
+ * Obtiene los datos de especie de un Pokémon.
+ * @param {string} url 
  * @returns {Promise<Object>}
  */
 export async function getPokemonSpecies(url) {
   try {
     const response = await fetch(url);
     if (!response.ok) {
-      throw new Error(`Error fetching species: ${response.status} ${response.statusText}`);
+      throw new Error(`Error obteniendo la especie: ${response.status} ${response.statusText}`);
     }
     return await response.json();
   } catch (error) {
-    console.error('[getPokemonSpecies]', error);
+    console.error('[getPokemonSpecies] Error:', error);
     throw error;
   }
 }
 
 /**
- * Fetches the full evolution chain given its URL.
- * @param {string} url - Full URL to the evolution-chain resource
+ * Obtiene la cadena de evolución completa dada su URL.
+ * @param {string} url 
  * @returns {Promise<Object>}
  */
 export async function getEvolutionChain(url) {
   try {
     const response = await fetch(url);
     if (!response.ok) {
-      throw new Error(`Error fetching evolution chain: ${response.status} ${response.statusText}`);
+      throw new Error(`Error obteniendo la cadena de evolución: ${response.status} ${response.statusText}`);
     }
     return await response.json();
   } catch (error) {
-    console.error('[getEvolutionChain]', error);
+    console.error('[getEvolutionChain] Error:', error);
     throw error;
   }
 }
@@ -90,16 +90,16 @@ export async function getAllPokemonNames() {
       throw new Error(`Error en API: ${response.status}`);
     }
     const data = await response.json();
-    return data.results; 
+    return data.results;
   } catch (error) {
-    console.error('Error fetching all pokemon names:', error);
+    console.error('Error al obtener todos los nombres de los Pokémon:', error);
     throw error;
   }
 }
 
 /**
  * Obtiene todos los Pokémon de un tipo específico.
- * @param {string} typeName - Nombre del tipo (ej. "fire")
+ * @param {string} typeName
  */
 export async function getPokemonByType(typeName) {
   try {
@@ -108,15 +108,15 @@ export async function getPokemonByType(typeName) {
       throw new Error(`Error en API: ${response.status}`);
     }
     const data = await response.json();
-    
-    return data.pokemon.map(p => p.pokemon); 
+
+    return data.pokemon.map(p => p.pokemon);
   } catch (error) {
-    console.error(`Error fetching pokemon by type ${typeName}:`, error);
+    console.error(`Error al obtener Pokémon del tipo ${typeName}:`, error);
     throw error;
   }
 }
 /**
- * Obtiene la lista completa de tipos de Pokémon.
+ * Lista completa de tipos de Pokémon.
  */
 export async function getPokemonTypes() {
   try {
@@ -125,9 +125,9 @@ export async function getPokemonTypes() {
       throw new Error(`Error en API al obtener tipos: ${response.status}`);
     }
     const data = await response.json();
-    return data.results; 
+    return data.results;
   } catch (error) {
-    console.error('Error fetching pokemon types:', error);
+    console.error('Error al obtener los tipos de Pokémon:', error);
     throw error;
   }
 }

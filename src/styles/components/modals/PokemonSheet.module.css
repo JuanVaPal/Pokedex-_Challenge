@@ -169,7 +169,7 @@
 
 .pokemonHeroSpriteVisible {
   opacity: 1;
-  transform: translateY(-40px); /* Lifted up by 40px! */
+  transform: translateY(-40px); /* Elevado por 40px */
 }
 
 .pokemonHeroSpriteHidden {

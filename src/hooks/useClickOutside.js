@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Custom hook to detect clicks outside a specific element.
- * @param {Function} handler - Function to call when clicking outside.
- * @returns {React.RefObject} - Ref to attach to the target element.
+ * Hook personalizado para detectar clics fuera de un elemento específico.
+ * @param {Function} handler - Función a llamar cuando se hace clic fuera.
+ * @returns {React.RefObject} - Ref para enlazar al elemento objetivo.
  */
 function useClickOutside(handler) {
   const ref = useRef(null);

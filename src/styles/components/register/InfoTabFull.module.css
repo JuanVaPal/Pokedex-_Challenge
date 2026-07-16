@@ -16,7 +16,7 @@
 
 .typesEnvironmentSpacing {
   margin-bottom: 3rem !important;
-  /* +1rem extra separation */
+  /* +1rem de separación extra */
 }
 
 /* ── Compilación de clases de espacio de Tailwind (para cuando el compilador JIT falla) ── */

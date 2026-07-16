@@ -58,7 +58,7 @@ export default function usePokemonTypes() {
         setCategories(groupedCategories);
 
       } catch (err) {
-        console.error('Error fetching or grouping pokemon types:', err);
+        console.error('Error al obtener o agrupar los tipos de Pokémon:', err);
       } finally {
         setLoading(false);
       }

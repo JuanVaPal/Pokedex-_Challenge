@@ -5,10 +5,6 @@ import PokemonRegister from './screens/PokemonRegister';
 import { useTheme } from './context/ThemeContext';
 import './index.css';
 
-/**
- * RegisterRoute — Wrapper que extrae el state de React Router
- * y lo pasa como props a PokemonRegister.
- */
 function RegisterRoute() {
   const { state } = useLocation();
   if (!state?.pokemon) {

@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
-/* ── Reset & Base ─────────────────────────────────────────────────────────── */
 *,
 *::before,
 *::after {
@@ -10,7 +9,7 @@
   padding: 0;
 }
 
-/* ── Base Theme (Dark by default) ── */
+/* ── Modo Oscuro ── */
 :root {
   --color-bg: #0f0f1a;
   --color-surface: #1a1a2e;
@@ -22,7 +21,6 @@
   --color-text-muted: #8888aa;
   --color-badge-bg: rgba(255, 255, 255, 0.08);
 
-  /* CR Card Colors */
   --cr-card-bg-top: #1a2a6c;
   --cr-card-bg-bottom: #112240;
   --cr-card-border: #2e4b9e;
@@ -30,7 +28,7 @@
   --cr-avatar-border: #e9c46a;
 }
 
-/* ── Light Theme ── */
+/* ── Modo Claro── */
 :root[data-theme="light"] {
   --color-bg: #f6f8fc;
   --color-surface: #ffffff;
@@ -42,7 +40,6 @@
   --color-text-muted: #6b7280;
   --color-badge-bg: rgba(0, 0, 0, 0.06);
 
-  /* CR Card Colors in Light Mode */
   --cr-card-bg-top: #ffffff;
   --cr-card-bg-bottom: #f8f9fa;
   --cr-card-border: #e3350d;
@@ -51,7 +48,6 @@
 }
 
 :root {
-  /* Type colors */
   --type-fire: #f97316;
   --type-water: #3b82f6;
   --type-grass: #22c55e;

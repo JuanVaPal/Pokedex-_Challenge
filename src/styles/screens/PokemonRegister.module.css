@@ -10,7 +10,7 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 3rem 1.5rem; /* ~ my-12 and px-6 */
+  padding: 3rem 1.5rem; /* ~ my-12 y px-6 de Tailwind */
   display: flex;
   flex-direction: column;
 }
