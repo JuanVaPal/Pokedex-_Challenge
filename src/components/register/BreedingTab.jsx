@@ -1,4 +1,3 @@
-import { getCache, setCache } from '../../utils/cacheManager';
 import { Tag, Fingerprint, Palette, TreePine, Clock, Egg, Users, Footprints, Activity, Target, Heart } from 'lucide-react';
 import TypeBadge from '../global/TypeBadge';
 import useTypeEffectiveness from '../../features/pokemon/useTypeEffectiveness';

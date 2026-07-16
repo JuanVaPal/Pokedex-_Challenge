@@ -1,9 +1,13 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { getCache, setCache } from '../../utils/cacheManager';
+import { getPokemonDetails } from '../../services/Api';
 import { Heart, Swords, Shield, Wand2, ShieldAlert, Zap } from 'lucide-react';
 import StatsRadarChart from '../global/StatsRadarChart';
 import { TYPE_CONFIG } from '../global/TypeBadge';
 import infoStyles from '../../styles/components/register/InfoTabFull.module.css';
+
+/** Flag de módulo: persiste entre remontajes del componente, se resetea al recargar la página. */
+let justNavigatedVariations = false;
 
 const SectionTitle = ({ children, isFirst }) => (
   <div className={`${isFirst ? '' : 'mt-24'} mb-14 border-b-2 border-gray-100 dark:border-gray-800 pb-4`}>
@@ -71,48 +75,44 @@ function VariationsTabFull({ species, onHeroDataChange, isActive, onNavigateToPo
   }, [varieties]);
 
   useEffect(() => {
-    
     if (!isActive || items.length <= 1) return;
 
     const currentItem = items[activeIndex];
     if (!currentItem) return;
 
-    const cacheKey = `pokemon_detail_${currentItem.name}`;
-    const cached = getCache(cacheKey);
+    async function loadVariety() {
+      const cacheKey = `pokemon_detail_${currentItem.name}`;
+      let data = await getCache(cacheKey);
 
-    if (cached) {
-      setVarietyDetails(prev => ({ ...prev, [currentItem.name]: cached }));
-      if (onHeroDataChange) {
-        onHeroDataChange(cached);
+      if (!data) {
+        try {
+          data = await getPokemonDetails(`https://pokeapi.co/api/v2/pokemon/${currentItem.id}/`);
+          await setCache(cacheKey, data);
+        } catch (err) {
+          console.error('Error cargando variedad:', err);
+          return;
+        }
       }
-    } else {
-      fetch(`https://pokeapi.co/api/v2/pokemon/${currentItem.id}/`)
-        .then(res => res.json())
-        .then(data => {
-          setCache(cacheKey, data);
-          setVarietyDetails(prev => ({ ...prev, [currentItem.name]: data }));
-          if (onHeroDataChange) {
-            onHeroDataChange(data);
-          }
-        })
-        .catch(err => console.error("Error cargando variedad:", err));
+
+      setVarietyDetails(prev => ({ ...prev, [currentItem.name]: data }));
+      if (onHeroDataChange) onHeroDataChange(data);
     }
+
+    loadVariety();
   }, [activeIndex, isActive, items, onHeroDataChange]);
 
   useEffect(() => {
-    
     if (!isActive || items.length <= 1) return;
 
     const currentIdx = items.findIndex(s => s.name.toLowerCase() === pokemonName.toLowerCase());
-    const startIdx = currentIdx !== -1 ? currentIdx : 0;
+    const startIdx   = currentIdx !== -1 ? currentIdx : 0;
     setActiveIndex(startIdx);
 
     let startTimeout;
 
-    const justNavigated = getCache('just_navigated_variations');
-
-    if (justNavigated) {
-      setCache('just_navigated_variations', false); 
+    // Usar flag de módulo (síncrono) en lugar de caché para persistir entre remontajes
+    if (justNavigatedVariations) {
+      justNavigatedVariations = false;
       startTimeout = setTimeout(() => {
         timerRef.current = setInterval(() => {
           setFading(true);
@@ -121,7 +121,7 @@ function VariationsTabFull({ species, onHeroDataChange, isActive, onNavigateToPo
             setFading(false);
           }, 350);
         }, 2500);
-      }, 10000); 
+      }, 10000);
     } else {
       timerRef.current = setInterval(() => {
         setFading(true);
@@ -138,28 +138,25 @@ function VariationsTabFull({ species, onHeroDataChange, isActive, onNavigateToPo
     };
   }, [isActive, items, pokemonName]);
 
-  function handleItemClick(index) {
+  async function handleItemClick(index) {
     clearInterval(timerRef.current);
+    justNavigatedVariations = true;
 
-    setCache('just_navigated_variations', true);
-
-    const item = items[index];
+    const item     = items[index];
     const cacheKey = `pokemon_detail_${item.name}`;
-    const cached = getCache(cacheKey);
+    let   data     = await getCache(cacheKey);
 
-    if (cached && onNavigateToPokemon) {
-      onNavigateToPokemon(cached);
-    } else {
-      
-      fetch(`https://pokeapi.co/api/v2/pokemon/${item.id}/`)
-        .then(res => res.json())
-        .then(data => {
-          setCache(cacheKey, data);
-          if (onNavigateToPokemon) {
-            onNavigateToPokemon(data);
-          }
-        });
+    if (!data) {
+      try {
+        data = await getPokemonDetails(`https://pokeapi.co/api/v2/pokemon/${item.id}/`);
+        await setCache(cacheKey, data);
+      } catch (err) {
+        console.error('Error navegando a variedad:', err);
+        return;
+      }
     }
+
+    if (onNavigateToPokemon) onNavigateToPokemon(data);
   }
 
   if (items.length <= 1) {

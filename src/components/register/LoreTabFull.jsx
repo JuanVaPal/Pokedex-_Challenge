@@ -121,10 +121,9 @@ function LoreTabFull({ species }) {
           const isActive = activeEntry?.version === entry.version;
 
           const availableLangs = (species.flavor_text_entries ?? [])
-            .filter(e => e.version.name === entry.version)
+            .filter(e => e.version.name === entry.version && (e.language.name === 'es' || e.language.name === 'en'))
             .map(e => e.language.name)
-            .filter((value, idx, self) => self.indexOf(value) === idx)
-            .slice(0, 5); 
+            .filter((value, idx, self) => self.indexOf(value) === idx); 
           
           return (
             <button
@@ -139,17 +138,13 @@ function LoreTabFull({ species }) {
               {}
               <div className="absolute top-0 left-0 right-0 h-6 bg-gray-100/90 dark:bg-gray-800/90 border-b border-gray-200 dark:border-gray-700 flex items-center justify-center gap-1.5 transition-transform duration-300 transform -translate-y-full group-hover:translate-y-0 z-20">
                 {availableLangs.map(lang => {
-                  const cfg = LANG_CONFIG[lang] || { icon: Languages, color: '#9ca3af', label: lang.toUpperCase() };
+                  const cfg = LANG_CONFIG[lang] || { color: '#9ca3af', label: lang.toUpperCase() };
                   
                   return (
                     <span key={lang} title={cfg.label} className="flex items-center justify-center px-1">
-                      {cfg.icon ? (
-                        <cfg.icon size={14} style={{ color: cfg.color }} strokeWidth={3} />
-                      ) : (
-                        <span className="text-[10px] font-black tracking-widest leading-none" style={{ color: cfg.color }}>
-                          {cfg.label}
-                        </span>
-                      )}
+                      <span className="text-[10px] font-black tracking-widest leading-none" style={{ color: cfg.color }}>
+                        {cfg.label}
+                      </span>
                     </span>
                   );
                 })}

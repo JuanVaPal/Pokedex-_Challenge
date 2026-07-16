@@ -7,6 +7,8 @@ import Footer from '../components/layout/Footer';
 import PokemonFullScreenSheet from '../components/modals/PokemonFullScreenSheet';
 import usePokemonTypes from '../features/catalog/usePokemonTypes';
 import usePokemonRegister from '../features/register/usePokemonRegister';
+import { getPokemonDetails } from '../services/Api';
+import { getCache, setCache } from '../utils/cacheManager';
 import styles from '../styles/screens/PokemonRegister.module.css';
 
 /**
@@ -34,19 +36,35 @@ function PokemonRegister({ pokemon, pokemonList = [], currentIndex = 0 }) {
   const minLvl = step?.evolutionDetails?.[0]?.min_level;
   const levelStr = pokemon ? (minLvl ? `Nivel ${minLvl}` : 'Nivel 1') : null;
 
-  const hasPrev  = currentIndex > 0;
-  const hasNext  = currentIndex < pokemonList.length - 1;
+  const hasPrev  = pokemon?.id > 1;
+  const hasNext  = pokemon?.id < 1025; // MAX PokeAPI species
 
-  function goToPrev() {
-    if (hasPrev) navigate(`/pokemon/${pokemonList[currentIndex - 1].id}`, {
-      state: { pokemon: pokemonList[currentIndex - 1], pokemonList, currentIndex: currentIndex - 1 },
+  async function fetchAndNavigate(id) {
+    const url = `https://pokeapi.co/api/v2/pokemon/${id}/`;
+    const cacheKey = `pokemon_detail_${id}`;
+    let data = await getCache(cacheKey);
+    
+    if (!data) {
+      try {
+        data = await getPokemonDetails(url);
+        await setCache(cacheKey, data);
+      } catch (err) {
+        console.error('Error fetching pokemon:', err);
+        return;
+      }
+    }
+    
+    navigate(`/pokemon/${id}`, {
+      state: { pokemon: data, pokemonList, currentIndex },
     });
   }
 
+  function goToPrev() {
+    if (hasPrev) fetchAndNavigate(pokemon.id - 1);
+  }
+
   function goToNext() {
-    if (hasNext) navigate(`/pokemon/${pokemonList[currentIndex + 1].id}`, {
-      state: { pokemon: pokemonList[currentIndex + 1], pokemonList, currentIndex: currentIndex + 1 },
-    });
+    if (hasNext) fetchAndNavigate(pokemon.id + 1);
   }
 
   function handleNavigateToPokemon(newPokemon) {

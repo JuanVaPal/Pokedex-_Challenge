@@ -1,12 +1,13 @@
 .cardContainer {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  max-width: 500px;
+  width: fit-content;
+  min-width: 500px;
+  max-width: 90vw;
   margin: 0 auto;
   position: relative;
   padding-top: 100px;
-  max-height: 95vh;
+  max-height: 85vh;
 }
 
 .heroLayer {

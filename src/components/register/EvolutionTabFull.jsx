@@ -1,9 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
-import { getCache, setCache } from '../../utils/cacheManager';
 import { Heart, Swords, Shield, Wand2, ShieldAlert, Zap } from 'lucide-react';
 import StatsRadarChart from '../global/StatsRadarChart';
 import { TYPE_CONFIG } from '../global/TypeBadge';
 import infoStyles from '../../styles/components/register/InfoTabFull.module.css';
+
+/** Flag de módulo: persiste entre remontajes, se resetea al recargar la página. */
+let justNavigatedEvolution = false;
 
 const SectionTitle = ({ children, isFirst }) => (
   <div className={`${isFirst ? '' : 'mt-24'} mb-14 border-b-2 border-gray-100 dark:border-gray-800 pb-4`}>
@@ -86,10 +88,9 @@ function EvolutionTabFull({ evolutionSteps, onHeroDataChange, isActive, onNaviga
 
     let startTimeout;
 
-    const justNavigated = getCache('just_navigated_evolution');
-
-    if (justNavigated) {
-      setCache('just_navigated_evolution', false); 
+    // Usar flag de módulo (síncrono) en lugar de caché para persistir entre remontajes
+    if (justNavigatedEvolution) {
+      justNavigatedEvolution = false;
       startTimeout = setTimeout(() => {
         timerRef.current = setInterval(() => {
           setFading(true);
@@ -98,7 +99,7 @@ function EvolutionTabFull({ evolutionSteps, onHeroDataChange, isActive, onNaviga
             setFading(false);
           }, 350);
         }, 2500);
-      }, 10000); 
+      }, 10000);
     } else {
       timerRef.current = setInterval(() => {
         setFading(true);
@@ -129,16 +130,15 @@ function EvolutionTabFull({ evolutionSteps, onHeroDataChange, isActive, onNaviga
 
   function handleStepClick(index) {
     clearInterval(timerRef.current);
+    justNavigatedEvolution = true;
 
-    setCache('just_navigated_evolution', true);
-    
-    const step = evolutionSteps[index];
-    const cached = step.detail || getCache(`pokemon_detail_${step.name}`);
-    
+    const step   = evolutionSteps[index];
+    // step.detail siempre viene poblado desde usePokemonRegister
+    const cached = step.detail;
+
     if (cached && onNavigateToPokemon) {
       onNavigateToPokemon(cached);
     } else {
-      
       setFading(true);
       setTimeout(() => {
         setActiveIndex(index);
@@ -149,17 +149,18 @@ function EvolutionTabFull({ evolutionSteps, onHeroDataChange, isActive, onNaviga
 
   const getStatsForStep = (step) => {
     if (!step) return null;
-    const detail = step.detail || getCache(`pokemon_detail_${step.name}`);
+    // step.detail siempre viene poblado por usePokemonRegister; no se necesita getCache
+    const detail = step.detail;
     if (!detail) return null;
     return {
-      raw: detail.stats,
-      types: detail.types,
-      hp: detail.stats.find(s => s.stat.name === 'hp')?.base_stat || 0,
-      attack: detail.stats.find(s => s.stat.name === 'attack')?.base_stat || 0,
-      defense: detail.stats.find(s => s.stat.name === 'defense')?.base_stat || 0,
+      raw:      detail.stats,
+      types:    detail.types,
+      hp:       detail.stats.find(s => s.stat.name === 'hp')?.base_stat || 0,
+      attack:   detail.stats.find(s => s.stat.name === 'attack')?.base_stat || 0,
+      defense:  detail.stats.find(s => s.stat.name === 'defense')?.base_stat || 0,
       spAttack: detail.stats.find(s => s.stat.name === 'special-attack')?.base_stat || 0,
-      spDefense: detail.stats.find(s => s.stat.name === 'special-defense')?.base_stat || 0,
-      speed: detail.stats.find(s => s.stat.name === 'speed')?.base_stat || 0,
+      spDefense:detail.stats.find(s => s.stat.name === 'special-defense')?.base_stat || 0,
+      speed:    detail.stats.find(s => s.stat.name === 'speed')?.base_stat || 0,
     };
   };
 

@@ -21,10 +21,10 @@ function parseEvolutionChain(chain) {
   function traverse(node) {
     if (!node) return;
     steps.push({
-      name: node.species.name,
-      speciesUrl: node.species.url,
+      name:             node.species.name,
+      speciesUrl:       node.species.url,
       evolutionDetails: node.evolution_details ?? [],
-      sprite: null, 
+      sprite:           null,
     });
     node.evolves_to.forEach(traverse);
   }
@@ -35,7 +35,7 @@ function parseEvolutionChain(chain) {
 
 /**
  * Custom hook que carga los datos completos para la pantalla PokemonRegister.
- * Estrategia cache-first en todas las llamadas secundarias.
+ * Estrategia cache-first en todas las llamadas secundarias (IndexedDB async).
  *
  * @param {Object} pokemon - Objeto base del Pokémon (ya cargado desde el grid)
  * @returns {{
@@ -46,10 +46,10 @@ function parseEvolutionChain(chain) {
  * }}
  */
 function usePokemonRegister(pokemon) {
-  const [species, setSpecies]             = useState(null);
+  const [species, setSpecies]               = useState(null);
   const [evolutionSteps, setEvolutionSteps] = useState([]);
-  const [loading, setLoading]             = useState(true);
-  const [error, setError]                 = useState(null);
+  const [loading, setLoading]               = useState(true);
+  const [error, setError]                   = useState(null);
 
   useEffect(() => {
     if (!pokemon?.id) return;
@@ -61,47 +61,48 @@ function usePokemonRegister(pokemon) {
       setError(null);
 
       try {
-        
+        // — Datos de especie —
         const speciesCacheKey = `pokemon_species_${pokemon.id}`;
-        let speciesData = getCache(speciesCacheKey);
+        let speciesData       = await getCache(speciesCacheKey);
 
         if (!speciesData) {
-          
           const speciesUrl = pokemon.species?.url;
           if (!speciesUrl) throw new Error('URL de especie no disponible.');
           speciesData = await getPokemonSpecies(speciesUrl);
-          setCache(speciesCacheKey, speciesData);
+          await setCache(speciesCacheKey, speciesData);
         }
 
         if (cancelled) return;
         setSpecies(speciesData);
 
+        // — Cadena evolutiva —
         const evolutionUrl = speciesData.evolution_chain?.url;
         if (!evolutionUrl) throw new Error('URL de cadena evolutiva no disponible.');
 
-        const evoChainCacheKey = `evo_chain_${speciesData.evolution_chain.url.split('/').filter(Boolean).pop()}`;
-        let evoChainData = getCache(evoChainCacheKey);
+        const evoChainId      = evolutionUrl.split('/').filter(Boolean).pop();
+        const evoChainCacheKey = `evo_chain_${evoChainId}`;
+        let   evoChainData    = await getCache(evoChainCacheKey);
 
         if (!evoChainData) {
           evoChainData = await getEvolutionChain(evolutionUrl);
-          setCache(evoChainCacheKey, evoChainData);
+          await setCache(evoChainCacheKey, evoChainData);
         }
 
         if (cancelled) return;
 
         const steps = parseEvolutionChain(evoChainData.chain);
 
+        // — Sprites y detalles por cada paso —
         const stepsWithSprites = await Promise.all(
           steps.map(async (step) => {
             const detailCacheKey = `pokemon_detail_${step.name}`;
-            let detail = getCache(detailCacheKey);
+            let   detail         = await getCache(detailCacheKey);
 
             if (!detail) {
-
               const pokemonId = step.speciesUrl.split('/').filter(Boolean).pop();
               const detailUrl = `https://pokeapi.co/api/v2/pokemon/${pokemonId}/`;
               detail = await getPokemonDetails(detailUrl);
-              setCache(detailCacheKey, detail);
+              await setCache(detailCacheKey, detail);
             }
 
             const sprite =

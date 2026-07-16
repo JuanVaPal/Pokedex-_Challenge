@@ -1,3 +1,4 @@
+/* ── Zona 1: Pill flotante ─────────────────────────────────────────────────── */
 .container {
   display: flex;
   align-items: center;
@@ -11,6 +12,7 @@
   border-radius: 9999px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0,0,0,0.05);
   border: 1px solid rgba(255, 255, 255, 0.6);
+  pointer-events: auto;
 }
 
 .iconButton, .pageIndicator {
@@ -48,7 +50,7 @@
   letter-spacing: -0.01em;
 }
 
-/* Modo oscuro */
+/* Modo oscuro — Pill */
 :global(.dark) .container {
   background: rgba(15, 23, 42, 0.75);
   border-color: rgba(255, 255, 255, 0.1);
@@ -63,4 +65,224 @@
 }
 :global(.dark) .pageIndicator {
   color: #f8fafc;
+}
+
+
+/* ── Zona 2: Barra de páginas estática ────────────────────────────────────── */
+
+/**
+ * Sin fondo propio. Integrada con el background del tema.
+ * Siempre por encima del footer con margen de separación.
+ */
+.pageBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1rem 3rem;
+  margin-top: 2rem;
+}
+
+.pageNumbers {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Botones numerados */
+.pageBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  font-family: inherit;
+}
+
+.pageBtn:hover:not(:disabled):not(.pageBtnActive) {
+  background: var(--color-badge-bg);
+  color: var(--color-text);
+  transform: scale(1.1);
+}
+
+.pageBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pageBtnActive {
+  background: var(--color-accent);
+  color: #fff;
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px var(--color-accent-glow);
+}
+
+.pageBtnActive:hover {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* Botones ◀ ▶ de la barra */
+.pageNavBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+  font-family: inherit;
+}
+
+.pageNavBtn:hover:not(:disabled) {
+  background: var(--color-badge-bg);
+  color: var(--color-text);
+}
+
+.pageNavBtn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* Elipsis */
+.ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  user-select: none;
+}
+
+/* Separador vertical entre números y jump */
+.pageBarSeparator {
+  width: 1px;
+  height: 24px;
+  background: var(--color-border);
+  border-radius: 1px;
+}
+
+/* Botón "Ir a #" */
+.jumpToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  transition: background 0.18s ease, color 0.18s ease;
+  letter-spacing: 0.02em;
+}
+
+.jumpToggleBtn:hover {
+  background: var(--color-badge-bg);
+  color: var(--color-text);
+}
+
+/* Formulario de salto */
+.jumpForm {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  animation: fadeSlideIn 0.18s ease;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateX(6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.jumpInput {
+  width: 72px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-family: inherit;
+  padding: 0 0.5rem;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.18s ease;
+}
+
+.jumpInput:focus {
+  border-color: var(--color-accent);
+}
+
+/* Quitar las flechas nativas del input[type=number] */
+.jumpInput::-webkit-outer-spin-button,
+.jumpInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.jumpInput[type=number] {
+  -moz-appearance: textfield;
+}
+
+.jumpSubmitBtn {
+  height: 32px;
+  padding: 0 0.75rem;
+  border-radius: 8px;
+  border: none;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.18s ease;
+}
+
+.jumpSubmitBtn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.jumpSubmitBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.jumpCancelBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+  font-family: inherit;
+}
+
+.jumpCancelBtn:hover {
+  background: var(--color-badge-bg);
+  color: var(--color-text);
 }

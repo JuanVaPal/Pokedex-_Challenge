@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { getCache, setCache } from '../../utils/cacheManager';
 import TypeBadge from '../global/TypeBadge';
 
 const SectionTitle = ({ children, isFirst }) => (
@@ -82,7 +81,7 @@ function CombatTabFull({ pokemon, isModal = false }) {
                 </div>
                 
                 {}
-                <div className="text-gray-300 dark:text-gray-600 hidden sm:block">
+                <div className={`text-gray-300 dark:text-gray-600 ${isModal ? 'hidden' : 'hidden sm:block'}`}>
                   <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>

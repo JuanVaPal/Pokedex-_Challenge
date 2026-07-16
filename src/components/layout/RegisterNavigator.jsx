@@ -1,3 +1,4 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import styles from '../../styles/components/layout/RegisterNavigator.module.css';
 
 /**
@@ -20,7 +21,7 @@ function RegisterNavigator({ label, onPrev, onNext, hasPrev, hasNext }) {
         disabled={!hasPrev}
         aria-label="Registro anterior"
       >
-        ‹
+        <ChevronLeft size={18} strokeWidth={3} />
       </button>
       <span className={styles.label}>
         {label}
@@ -31,7 +32,7 @@ function RegisterNavigator({ label, onPrev, onNext, hasPrev, hasNext }) {
         disabled={!hasNext}
         aria-label="Registro siguiente"
       >
-        ›
+        <ChevronRight size={18} strokeWidth={3} />
       </button>
     </div>
   );

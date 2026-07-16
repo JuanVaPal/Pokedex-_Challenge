@@ -177,9 +177,13 @@ function PokemonSheet({ pokemon, onClose }) {
 
         <div className={styles.tabContent}>
           {loading && (
-            <div className="state-center" role="status">
-              <div className="loader" aria-hidden="true" />
-              <p>Cargando ficha…</p>
+            <div className="state-center flex flex-col items-center justify-center py-12 gap-4" role="status">
+              <p className="font-extrabold text-lg text-gray-700 dark:text-gray-300 tracking-wider">Esperando....</p>
+              <img 
+                src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/51.gif" 
+                alt="Dugtrio excavando"
+                className="w-16 h-16 object-contain filter drop-shadow-md"
+              />
             </div>
           )}
           {!loading && error && (
